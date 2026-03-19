@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXCAP — Panel de Administración</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dashboard-body">
+
+  <!-- Sidebar Admin -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <span class="logo-icon"><i class="fas fa-shield-halved"></i></span>
+        <div class="logo-text">
+          <span class="logo-title">NEXCAP</span>
+          <span class="logo-sub">Administración</span>
+        </div>
+      </div>
+      <button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+    </div>
+
+    <div class="sidebar-user" id="sidebarUser">
+      <div class="user-avatar admin-avatar"><i class="fas fa-user-shield"></i></div>
+      <div class="user-info">
+        <span class="user-name" id="sidebarNombre">Admin</span>
+        <span class="user-role badge-admin">Administrador</span>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">PANEL PRINCIPAL</div>
+      <a href="dashboard-admin.html" class="nav-item active">
+        <i class="fas fa-gauge-high"></i><span>Inicio</span>
+      </a>
+      <a href="admin-stats.html" class="nav-item">
+        <i class="fas fa-chart-line"></i><span>Estadísticas</span>
+      </a>
+
+      <div class="nav-section-label">CONTENIDO</div>
+      <a href="admin-activities.html" class="nav-item">
+        <i class="fas fa-flask"></i><span>Fábrica Didáctica</span>
+      </a>
+      <a href="admin-content.html" class="nav-item">
+        <i class="fas fa-file-lines"></i><span>Contenido por Sección</span>
+      </a>
+      <a href="admin-media.html" class="nav-item">
+        <i class="fas fa-photo-film"></i><span>Videos y Podcasts</span>
+      </a>
+
+      <div class="nav-section-label">USUARIOS</div>
+      <a href="admin-users.html" class="nav-item">
+        <i class="fas fa-users"></i><span>Gestión de Usuarios</span>
+      </a>
+
+      <div class="nav-section-label">PLATAFORMA</div>
+      <a href="dashboard-user.html" class="nav-item" target="_blank">
+        <i class="fas fa-eye"></i><span>Vista de Usuario</span>
+      </a>
+      <a href="#" class="nav-item" onclick="cerrarSesion()">
+        <i class="fas fa-right-from-bracket"></i><span>Cerrar Sesión</span>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- Contenido Principal -->
+  <main class="main-content" id="mainContent">
+    <div class="content-header">
+      <div>
+        <h1 class="content-title">Panel de Administración</h1>
+        <p class="content-subtitle">Bienvenido al centro de control de NEXCAP</p>
+      </div>
+      <div class="header-actions">
+        <span class="badge bg-danger me-2"><i class="fas fa-circle text-white me-1" style="font-size:8px"></i> EN LÍNEA</span>
+      </div>
+    </div>
+
+    <!-- Stats rápidas -->
+    <div class="row g-4 mb-4" id="adminStats">
+      <div class="col-6 col-xl-3">
+        <div class="stat-card animate-fadein" style="--delay:0.1s">
+          <div class="stat-icon" style="background:var(--rojo-light)"><i class="fas fa-users" style="color:var(--rojo)"></i></div>
+          <div class="stat-info">
+            <span class="stat-number" id="statUsuarios">0</span>
+            <span class="stat-label">Usuarios</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-xl-3">
+        <div class="stat-card animate-fadein" style="--delay:0.2s">
+          <div class="stat-icon" style="background:#e3f2fd"><i class="fas fa-flask" style="color:#1565c0"></i></div>
+          <div class="stat-info">
+            <span class="stat-number" id="statActividades">0</span>
+            <span class="stat-label">Actividades</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-xl-3">
+        <div class="stat-card animate-fadein" style="--delay:0.3s">
+          <div class="stat-icon" style="background:#e8f5e9"><i class="fas fa-photo-film" style="color:#2e7d32"></i></div>
+          <div class="stat-info">
+            <span class="stat-number" id="statMedia">0</span>
+            <span class="stat-label">Multimedia</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-6 col-xl-3">
+        <div class="stat-card animate-fadein" style="--delay:0.4s">
+          <div class="stat-icon" style="background:#fff3e0"><i class="fas fa-building" style="color:#e65100"></i></div>
+          <div class="stat-info">
+            <span class="stat-number" id="statInstalaciones">0</span>
+            <span class="stat-label">Instalaciones</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Accesos rápidos al panel -->
+    <div class="row g-4 mb-4">
+      <div class="col-12">
+        <h5 class="section-title-sm"><i class="fas fa-bolt me-2 text-warning"></i>Accesos Rápidos</h5>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <a href="admin-activities.html" class="admin-quick-card animate-fadein" style="--delay:0.1s">
+          <div class="aqc-icon" style="background:linear-gradient(135deg,#CC0000,#ff5252)">
+            <i class="fas fa-flask"></i>
+          </div>
+          <div class="aqc-body">
+            <h6>Fábrica Didáctica</h6>
+            <p>Crear y gestionar actividades con los 5 formatos automáticos</p>
+          </div>
+          <i class="fas fa-arrow-right aqc-arrow"></i>
+        </a>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <a href="admin-content.html" class="admin-quick-card animate-fadein" style="--delay:0.2s">
+          <div class="aqc-icon" style="background:linear-gradient(135deg,#1565c0,#42a5f5)">
+            <i class="fas fa-file-lines"></i>
+          </div>
+          <div class="aqc-body">
+            <h6>Contenido por Sección</h6>
+            <p>Material de apoyo, marco legal, glosario y recursos</p>
+          </div>
+          <i class="fas fa-arrow-right aqc-arrow"></i>
+        </a>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <a href="admin-media.html" class="admin-quick-card animate-fadein" style="--delay:0.3s">
+          <div class="aqc-icon" style="background:linear-gradient(135deg,#2e7d32,#66bb6a)">
+            <i class="fas fa-photo-film"></i>
+          </div>
+          <div class="aqc-body">
+            <h6>Videos y Podcasts</h6>
+            <p>Agregar multimedia por link — YouTube, Spotify y más</p>
+          </div>
+          <i class="fas fa-arrow-right aqc-arrow"></i>
+        </a>
+      </div>
+      <div class="col-sm-6 col-lg-3">
+        <a href="admin-users.html" class="admin-quick-card animate-fadein" style="--delay:0.4s">
+          <div class="aqc-icon" style="background:linear-gradient(135deg,#6a1b9a,#ab47bc)">
+            <i class="fas fa-users-gear"></i>
+          </div>
+          <div class="aqc-body">
+            <h6>Gestión de Usuarios</h6>
+            <p>Crear, editar y administrar cuentas del personal</p>
+          </div>
+          <i class="fas fa-arrow-right aqc-arrow"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- Actividades recientes + usuarios recientes -->
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="content-card animate-fadein" style="--delay:0.2s">
+          <div class="card-header-custom">
+            <h6><i class="fas fa-flask me-2"></i>Actividades Recientes</h6>
+            <a href="admin-activities.html" class="btn btn-sm btn-outline-danger">Ver todas</a>
+          </div>
+          <div id="actividadesRecientes">
+            <div class="text-center py-4 text-muted"><i class="fas fa-spinner fa-spin me-2"></i>Cargando...</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="content-card animate-fadein" style="--delay:0.3s">
+          <div class="card-header-custom">
+            <h6><i class="fas fa-users me-2"></i>Usuarios Registrados</h6>
+            <a href="admin-users.html" class="btn btn-sm btn-outline-danger">Gestionar</a>
+          </div>
+          <div id="usuariosRecientes">
+            <div class="text-center py-4 text-muted"><i class="fas fa-spinner fa-spin me-2"></i>Cargando...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      await inicializarDatos();
+      const sesion = obtenerSesion();
+      if (!sesion || sesion.perfil !== 'administrador') {
+        window.location.href = 'index.html';
+        return;
+      }
+      document.getElementById('sidebarNombre').textContent = sesion.nombre || 'Administrador';
+
+      // Cargar stats
+      const usuarios = JSON.parse(localStorage.getItem('nexcap_usuarios') || '[]');
+      const actividades = JSON.parse(localStorage.getItem('nexcap_actividades') || '[]');
+      const media = JSON.parse(localStorage.getItem('nexcap_media') || '[]');
+      const instalaciones = JSON.parse(localStorage.getItem('nexcap_instalaciones') || '[]');
+
+      document.getElementById('statUsuarios').textContent = usuarios.length;
+      document.getElementById('statActividades').textContent = actividades.length;
+      document.getElementById('statMedia').textContent = media.length;
+      document.getElementById('statInstalaciones').textContent = instalaciones.length;
+
+      // Actividades recientes
+      const arEl = document.getElementById('actividadesRecientes');
+      if (actividades.length === 0) {
+        arEl.innerHTML = '<p class="text-muted text-center py-3">No hay actividades creadas.</p>';
+      } else {
+        arEl.innerHTML = actividades.slice(-5).reverse().map(a => `
+          <div class="list-item-row">
+            <div class="li-icon" style="background:var(--rojo-light)"><i class="fas fa-flask" style="color:var(--rojo)"></i></div>
+            <div class="li-body">
+              <strong>${a.titulo}</strong>
+              <small class="text-muted d-block">${a.categoria || 'Sin categoría'} · ${a.nivel || 'Básico'}</small>
+            </div>
+            <span class="badge bg-success">Activa</span>
+          </div>
+        `).join('');
+      }
+
+      // Usuarios recientes
+      const urEl = document.getElementById('usuariosRecientes');
+      if (usuarios.length === 0) {
+        urEl.innerHTML = '<p class="text-muted text-center py-3">No hay usuarios registrados.</p>';
+      } else {
+        urEl.innerHTML = usuarios.slice(0, 6).map(u => `
+          <div class="list-item-row">
+            <div class="li-avatar">${(u.nombre || u.name || 'U').charAt(0).toUpperCase()}</div>
+            <div class="li-body">
+              <strong>${u.nombre || u.name}</strong>
+              <small class="text-muted d-block">${u.rut} · ${u.instalacion || 'Sin asignar'}</small>
+            </div>
+            <span class="badge ${u.perfil === 'supervisor' ? 'bg-warning text-dark' : 'bg-secondary'}">${u.perfil || 'guardia'}</span>
+          </div>
+        `).join('');
+      }
+
+      // Toggle sidebar
+      document.getElementById('sidebarToggle').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.toggle('collapsed');
+        document.getElementById('mainContent').classList.toggle('expanded');
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,473 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2024-03-21",
+
+  "users": [
+    {
+      "id": "u001",
+      "rut": "12972575-3",
+      "password": "securitas1234",
+      "nombre": "Juan Carlos Pérez Vega",
+      "perfil": "guardia",
+      "instalacion": "Mall Arauco Concepción",
+      "activo": true,
+      "progreso": {}
+    },
+    {
+      "id": "u002",
+      "rut": "15876543-2",
+      "password": "securitas1234",
+      "nombre": "María Soledad Torres",
+      "perfil": "supervisor",
+      "instalacion": "Hospital Regional",
+      "activo": true,
+      "progreso": {}
+    },
+    {
+      "id": "u003",
+      "rut": "18234567-K",
+      "password": "securitas1234",
+      "nombre": "Roberto Andrés Muñoz",
+      "perfil": "guardia",
+      "instalacion": "Terminal Pesquero",
+      "activo": true,
+      "progreso": {}
+    }
+  ],
+
+  "admin": {
+    "usuario": "adminsec",
+    "password": "securitas2026",
+    "nombre": "Administrador NEXCAP",
+    "perfil": "administrador"
+  },
+
+  "instalaciones": [
+    "Mall Arauco Concepción",
+    "Hospital Regional de Concepción",
+    "Terminal Pesquero de Coronel",
+    "Universidad de Concepción",
+    "Aeropuerto Carriel Sur",
+    "Puerto de San Vicente",
+    "Supermercado Unimarc Talcahuano",
+    "Centro Comercial Paseo del Mar",
+    "General (Todas las instalaciones)"
+  ],
+
+  "materiales": [
+    {
+      "id": "m001",
+      "titulo": "Manual de Funciones del Guardia de Seguridad",
+      "categoria": "Procedimientos Operativos",
+      "contenido": "## Funciones Principales del Guardia de Seguridad\n\nEl guardia de seguridad privada desempeña un rol **preventivo, coadyuvante y complementario** de la seguridad pública, conforme a la Ley N° 21.659.\n\n### Funciones Específicas\n\n**1. Control de Acceso**\nVerificar la identidad de todas las personas que ingresan al recinto. Registrar entradas y salidas. Inspeccionar vehículos y paquetes según protocolo.\n\n**2. Vigilancia y Rondas**\nRealizar rondas periódicas según itinerario establecido. Verificar el estado de puertas, ventanas y accesos. Reportar anomalías inmediatamente.\n\n**3. Respuesta a Emergencias**\nActivar protocolos de emergencia. Coordinar con Carabineros y servicios de emergencia. Evacuar el recinto según plan de emergencia.\n\n**4. Reporte e Información**\nMantener el libro de novedades actualizado. Redactar informes de incidentes. Comunicar situaciones relevantes al supervisor.",
+      "instalacion": "General (Todas las instalaciones)",
+      "activo": true,
+      "fechaCreacion": "2024-03-01"
+    },
+    {
+      "id": "m002",
+      "titulo": "Protocolo de Actuación ante Incidentes",
+      "categoria": "Protocolos de Actuación",
+      "contenido": "## Protocolo de Actuación ante Incidentes de Seguridad\n\n### Principios Fundamentales\nAntes de actuar, evalúe la situación. **NUNCA** ponga en riesgo su integridad o la de terceros innecesariamente.\n\n### Protocolo General (4 Pasos)\n\n**Paso 1 — DETECTAR**\nIdentifique el tipo de incidente: robo, accidente, persona sospechosa, emergencia médica, incendio u otro.\n\n**Paso 2 — COMUNICAR**\nInforme inmediatamente a la central de seguridad y a su supervisor. Use el canal de radio designado. Sea claro y preciso: qué pasó, dónde, cuándo.\n\n**Paso 3 — CONTENER**\nSi es seguro hacerlo, contenga la situación sin intervenir directamente. Mantenga el perímetro. Proteja la escena del incidente.\n\n**Paso 4 — COLABORAR**\nCoordine con Carabineros u otros servicios de emergencia. Brinde toda la información disponible. Redacte el informe correspondiente.",
+      "instalacion": "General (Todas las instalaciones)",
+      "activo": true,
+      "fechaCreacion": "2024-03-02"
+    },
+    {
+      "id": "m003",
+      "titulo": "Guía de Uso de Equipos de Comunicación",
+      "categoria": "Equipamiento",
+      "contenido": "## Uso Correcto de Equipos de Comunicación\n\n### Radio de Comunicación\n\n**Encendido y configuración**\nVerifique carga de batería. Seleccione el canal asignado a su turno. Ajuste el volumen apropiado para el ambiente.\n\n**Protocolo de radio**\n- Identifíquese siempre al inicio de la transmisión\n- Use frases cortas y precisas\n- Espere respuesta antes de continuar\n- Confirme recepción de mensajes importantes\n\n**Códigos de comunicación básicos**\n- 10-4: Mensaje recibido / Entendido\n- 10-20: ¿Cuál es tu ubicación?\n- 10-99: Emergencia / Solicito apoyo urgente\n- 10-7: Fuera de servicio\n- 10-8: En servicio",
+      "instalacion": "General (Todas las instalaciones)",
+      "activo": true,
+      "fechaCreacion": "2024-03-03"
+    }
+  ],
+
+  "marcoLegal": [
+    {
+      "id": "ml001",
+      "titulo": "Ley N° 21.659 — Nueva Ley de Seguridad Privada (Resumen Ejecutivo)",
+      "tipo": "Ley",
+      "contenido": "## Ley N° 21.659 sobre Seguridad Privada\n**Publicada en el Diario Oficial: 21 de marzo de 2024**\n\n### ¿Qué es?\nLa nueva Ley de Seguridad Privada es el marco regulatorio más importante del sector en Chile en las últimas décadas. Tras **14 años de tramitación** en el Congreso, fue promulgada en marzo de 2024 y establece un régimen jurídico moderno para toda la industria.\n\n### Objetivo Principal\nRegular las actividades de seguridad privada para **proteger personas, bienes y procesos productivos**, con los más altos estándares internacionales.\n\n### Definición Legal de Seguridad Privada\nConjunto de actividades o medidas de carácter **preventivo, coadyuvante y complementario** de la seguridad pública, destinadas a la protección de personas, bienes y procesos productivos.\n\n### Autoridad Fiscalizadora\n- **Subsecretaría de Prevención del Delito** (Ministerio de Seguridad Pública)\n- **Carabineros de Chile**\n- Autoridades específicas en puertos, aeropuertos y recintos militares\n\n### Actividades que Regula\n- Vigilancia y protección de establecimientos, faenas y eventos\n- Custodia y transporte de valores\n- Depósito, custodia y distribución de objetos peligrosos\n- Cualquier actividad preventiva de protección a personas y bienes\n\n### Vigencia\nEntra en vigor 6 meses después de la publicación del último reglamento complementario.",
+      "activo": true,
+      "fechaCreacion": "2024-03-21"
+    },
+    {
+      "id": "ml002",
+      "titulo": "Obligaciones del Personal de Seguridad Privada (Ley 21.659)",
+      "tipo": "Obligaciones",
+      "contenido": "## Obligaciones del Personal según Ley N° 21.659\n\n### Obligaciones Principales\n\n**1. Coordinación con Carabineros**\nDebe coordinar activamente sus actividades de seguridad con Carabineros de Chile. La colaboración con la seguridad pública es un pilar fundamental.\n\n**2. Denuncia Obligatoria de Delitos**\nDenunciar todo hecho que revista caracteres de delito **dentro de las 24 horas** siguientes al momento en que tome conocimiento de él.\n\n**3. Preservación de Evidencias**\nConservar y poner a disposición de las autoridades todos los antecedentes, instrumentos y pruebas que permitan individualizar a los autores de delitos.\n\n**4. Respeto a los Derechos Humanos**\nRespetar y proteger los derechos humanos y las libertades fundamentales. Especial atención a personas en situación de vulnerabilidad, niños, niñas y adolescentes, y personas con discapacidad.\n\n**5. Reserva de Información**\nMantener bajo reserva toda la información obtenida en razón del servicio prestado.\n\n### Requisitos para ser Guardia de Seguridad\n- Ser mayor de edad\n- Tener condiciones físicas y psíquicas compatibles con las funciones\n- Aprobar cursos de capacitación requeridos\n- No tener antecedentes penales relevantes\n- No haber sido sancionado por infracciones graves en los últimos 5 años",
+      "activo": true,
+      "fechaCreacion": "2024-03-21"
+    },
+    {
+      "id": "ml003",
+      "titulo": "Obligaciones de las Empresas de Seguridad Privada",
+      "tipo": "Obligaciones Empresas",
+      "contenido": "## Obligaciones de las Empresas de Seguridad Privada\n\n### Requisitos para Operar\nLas personas jurídicas que presten servicios de seguridad privada deben:\n\n**Respecto a sus socios y administradores:**\n- No haber dejado de pertenecer a las FF.AA. o Carabineros por sanciones disciplinarias en los últimos 5 años\n- No haber sido condenados por delitos establecidos en la ley de responsabilidad penal de personas jurídicas\n\n**Operacionalmente deben:**\n- Implementar un sistema de vigilancia privada formal\n- Mantener bajo reserva la información de clientes\n- Poner a disposición de autoridades los antecedentes solicitados\n- Coordinar con la Subsecretaría de Prevención del Delito\n- Someter a sus trabajadores a las normas e instrucciones de la autoridad\n\n### Sistema de Vigilancia Obligatorio\nLa Ley incorpora la obligación de implementar un **sistema de vigilancia privada** formal en todas las entidades cuyas actividades puedan generar riesgo para la seguridad pública.\n\n### Supervisión\nLa Dirección del Trabajo puede solicitar antecedentes relevantes a la Subsecretaría de Prevención del Delito para fiscalizar el cumplimiento de normativa laboral.",
+      "activo": true,
+      "fechaCreacion": "2024-03-21"
+    }
+  ],
+
+  "glosario": [
+    {
+      "id": "g001",
+      "termino": "Seguridad Privada",
+      "definicion": "Conjunto de actividades o medidas de carácter preventivo, coadyuvante y complementario de la seguridad pública, destinadas a la protección de personas, bienes y procesos productivos (Ley 21.659).",
+      "categoria": "Marco Legal"
+    },
+    {
+      "id": "g002",
+      "termino": "Vigilante Privado",
+      "definicion": "Persona natural que realiza labores de protección a personas y bienes dentro de un recinto o área determinada, autorizado para portar armas, credencial y uniforme.",
+      "categoria": "Roles"
+    },
+    {
+      "id": "g003",
+      "termino": "Control de Acceso",
+      "definicion": "Conjunto de procedimientos para regular quién puede ingresar, circular y salir de un recinto, incluyendo verificación de identidad, registro y autorización.",
+      "categoria": "Operacional"
+    },
+    {
+      "id": "g004",
+      "termino": "Subsecretaría de Prevención del Delito",
+      "definicion": "Organismo dependiente del Ministerio de Seguridad Pública, responsable de supervisar, controlar y fiscalizar las actividades de seguridad privada en Chile.",
+      "categoria": "Marco Legal"
+    },
+    {
+      "id": "g005",
+      "termino": "Ronda de Seguridad",
+      "definicion": "Recorrido periódico y planificado que realiza el personal de seguridad por el perímetro y áreas internas de un recinto para verificar su estado y detectar anomalías.",
+      "categoria": "Operacional"
+    },
+    {
+      "id": "g006",
+      "termino": "Libro de Novedades",
+      "definicion": "Registro oficial donde el personal de seguridad anota todos los eventos, incidentes, personas y situaciones relevantes ocurridas durante el turno.",
+      "categoria": "Operacional"
+    },
+    {
+      "id": "g007",
+      "termino": "Plan de Evacuación",
+      "definicion": "Conjunto de procedimientos, rutas y acciones predefinidas para evacuar a personas de un recinto de manera segura y ordenada ante una emergencia.",
+      "categoria": "Emergencias"
+    },
+    {
+      "id": "g008",
+      "termino": "Cadena de Custodia",
+      "definicion": "Procedimiento que documenta y garantiza la integridad de evidencias o evidencias desde su recolección hasta su entrega a las autoridades competentes.",
+      "categoria": "Procedimientos"
+    }
+  ],
+
+  "recursos": [
+    {
+      "id": "r001",
+      "titulo": "Ley N° 21.659 Texto Completo",
+      "descripcion": "Texto íntegro de la Ley sobre Seguridad Privada publicada el 21/03/2024",
+      "tipo": "PDF",
+      "url": "https://www.bcn.cl/leychile/navegar?idNorma=1202067",
+      "icono": "fa-file-pdf",
+      "categoria": "Marco Legal",
+      "activo": true
+    },
+    {
+      "id": "r002",
+      "titulo": "Manual Operativo Securitas Concepción",
+      "descripcion": "Procedimientos y protocolos internos para el personal de seguridad",
+      "tipo": "PDF",
+      "url": "#",
+      "icono": "fa-file-pdf",
+      "categoria": "Procedimientos",
+      "activo": true
+    },
+    {
+      "id": "r003",
+      "titulo": "Formulario de Reporte de Incidentes",
+      "descripcion": "Plantilla oficial para reportar incidentes de seguridad",
+      "tipo": "Word",
+      "url": "#",
+      "icono": "fa-file-word",
+      "categoria": "Formularios",
+      "activo": true
+    }
+  ],
+
+  "media": [
+    {
+      "id": "med001",
+      "titulo": "Introducción a la Nueva Ley de Seguridad Privada en Chile",
+      "descripcion": "Explicación de los puntos clave de la Ley 21.659 y cómo afecta al personal de seguridad.",
+      "tipo": "video",
+      "plataforma": "youtube",
+      "url": "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+      "categoria": "Marco Legal",
+      "instalacion": "General (Todas las instalaciones)",
+      "activo": true,
+      "fechaAgregado": "2024-03-21"
+    },
+    {
+      "id": "med002",
+      "titulo": "Técnicas de Control de Acceso — Capacitación Práctica",
+      "descripcion": "Video educativo sobre procedimientos de control de acceso en instalaciones de seguridad.",
+      "tipo": "video",
+      "plataforma": "youtube",
+      "url": "https://www.youtube.com/watch?v=9bZkp7q19f0",
+      "categoria": "Procedimientos Operativos",
+      "instalacion": "General (Todas las instalaciones)",
+      "activo": true,
+      "fechaAgregado": "2024-03-21"
+    },
+    {
+      "id": "med003",
+      "titulo": "Podcast: Derechos y Deberes del Guardia de Seguridad",
+      "descripcion": "Episodio de podcast sobre las obligaciones legales y derechos del personal de seguridad privada en Chile.",
+      "tipo": "audio",
+      "plataforma": "spotify",
+      "url": "https://open.spotify.com/episode/1301WxyBC2lvqs7tHqhGsH",
+      "categoria": "Marco Legal",
+      "instalacion": "General (Todas las instalaciones)",
+      "activo": true,
+      "fechaAgregado": "2024-03-21"
+    }
+  ],
+
+  "actividades": [
+    {
+      "id": "act001",
+      "titulo": "Fundamentos de la Ley N° 21.659 de Seguridad Privada",
+      "descripcion": "Comprensión integral de la nueva Ley de Seguridad Privada de Chile, sus objetivos, alcances y obligaciones para el personal.",
+      "categoria": "Marco Legal",
+      "instalacion": "General (Todas las instalaciones)",
+      "nivel": "intermedio",
+      "tags": ["ley", "seguridad privada", "obligaciones", "normativa", "Chile"],
+      "objetivos": [
+        "Conocer el propósito y alcance de la Ley N° 21.659",
+        "Identificar las obligaciones del personal de seguridad según la ley",
+        "Comprender el rol preventivo, coadyuvante y complementario de la seguridad privada",
+        "Reconocer las autoridades fiscalizadoras competentes"
+      ],
+      "contenidoBase": "La Ley N° 21.659 sobre Seguridad Privada fue publicada en el Diario Oficial el 21 de marzo de 2024, luego de 14 años de tramitación en el Congreso Nacional de Chile. Esta ley define la seguridad privada como el conjunto de actividades de carácter preventivo, coadyuvante y complementario de la seguridad pública, destinadas a la protección de personas, bienes y procesos productivos. La autoridad fiscalizadora es la Subsecretaría de Prevención del Delito, dependiente del Ministerio de Seguridad Pública, y Carabineros de Chile. Las principales obligaciones del personal incluyen: coordinar actividades con Carabineros, denunciar delitos dentro de las 24 horas, respetar los derechos humanos especialmente de personas vulnerables, y mantener reserva de la información obtenida en el servicio. Los requisitos para ser guardia incluyen ser mayor de edad, contar con condiciones físicas y psíquicas adecuadas, y haber aprobado los cursos de capacitación requeridos. La ley establece 124 artículos que regulan todos los aspectos de la industria, incluyendo eventos masivos, transporte de valores y sistemas de vigilancia obligatorios.",
+      "conceptosClave": ["Rol preventivo", "Subsecretaría de Prevención del Delito", "Denuncia obligatoria 24 horas", "Derechos Humanos", "Coordinación con Carabineros", "Reserva de información", "124 artículos"],
+      "fechaCreacion": "2024-03-21",
+      "activo": true,
+      "stats": { "accesos": 47, "completados": 31, "scorePromedio": 78 },
+      "formatos": {
+        "flashcards": {
+          "habilitado": true,
+          "ajusteManual": false,
+          "tarjetas": [
+            { "pregunta": "¿Cuándo fue publicada la Ley N° 21.659?", "respuesta": "El 21 de marzo de 2024 en el Diario Oficial de Chile." },
+            { "pregunta": "¿Cuántos años tardó en tramitarse la Ley de Seguridad Privada?", "respuesta": "14 años de tramitación en el Congreso Nacional." },
+            { "pregunta": "¿Cómo define la ley a la seguridad privada?", "respuesta": "Como actividades de carácter preventivo, coadyuvante y complementario de la seguridad pública, para proteger personas, bienes y procesos productivos." },
+            { "pregunta": "¿Quién es la autoridad fiscalizadora principal de la seguridad privada?", "respuesta": "La Subsecretaría de Prevención del Delito, dependiente del Ministerio de Seguridad Pública." },
+            { "pregunta": "¿En cuánto tiempo debe denunciarse un hecho delictivo?", "respuesta": "Dentro de las 24 horas siguientes al momento en que se tome conocimiento." },
+            { "pregunta": "¿Cuántos artículos tiene la Ley N° 21.659?", "respuesta": "124 artículos que regulan todos los aspectos de la industria de la seguridad privada." }
+          ]
+        },
+        "leccion": { "habilitado": true, "ajusteManual": false },
+        "infografia": { "habilitado": true, "ajusteManual": false },
+        "evaluacion": {
+          "habilitado": true,
+          "ajusteManual": false,
+          "preguntas": [
+            {
+              "pregunta": "¿En qué año fue publicada la Ley N° 21.659 de Seguridad Privada?",
+              "opciones": ["2022", "2023", "2024", "2025"],
+              "correcta": 2,
+              "explicacion": "La Ley N° 21.659 fue publicada en el Diario Oficial el 21 de marzo de 2024, aunque fue despachada por el Congreso el 29 de noviembre de 2023."
+            },
+            {
+              "pregunta": "Según la Ley 21.659, el personal de seguridad privada tiene un rol:",
+              "opciones": ["Policial y coercitivo", "Preventivo, coadyuvante y complementario", "Autónomo e independiente", "Exclusivamente privado"],
+              "correcta": 1,
+              "explicacion": "La ley establece explícitamente que la seguridad privada tiene un rol preventivo, coadyuvante (colaborador) y complementario de la seguridad pública, nunca sustituyéndola."
+            },
+            {
+              "pregunta": "¿Cuál es el plazo para denunciar un hecho delictivo según la Ley 21.659?",
+              "opciones": ["12 horas", "24 horas", "48 horas", "72 horas"],
+              "correcta": 1,
+              "explicacion": "El personal de seguridad debe denunciar todo hecho que revista caracteres de delito dentro de las 24 horas siguientes al momento en que tome conocimiento."
+            },
+            {
+              "pregunta": "¿Qué organismo NO es mencionado como fiscalizador de la seguridad privada?",
+              "opciones": ["Subsecretaría de Prevención del Delito", "Carabineros de Chile", "PDI", "Autoridad Marítima en puertos"],
+              "correcta": 2,
+              "explicacion": "La PDI no está mencionada explícitamente como fiscalizador directo. Los fiscalizadores son la Subsecretaría de Prevención del Delito, Carabineros de Chile, y en espacios específicos las autoridades marítima, aeronáutica o militar."
+            },
+            {
+              "pregunta": "¿Cuántos artículos contiene la Ley N° 21.659?",
+              "opciones": ["84", "100", "124", "150"],
+              "correcta": 2,
+              "explicacion": "La Ley N° 21.659 contiene 124 artículos que regulan todos los aspectos de la industria de la seguridad privada en Chile."
+            }
+          ]
+        },
+        "podcast": {
+          "habilitado": true,
+          "ajusteManual": false,
+          "modalidad": "simulado",
+          "linkExterno": null
+        }
+      }
+    },
+    {
+      "id": "act002",
+      "titulo": "Protocolos de Actuación ante Emergencias",
+      "descripcion": "Procedimientos estándar para respuesta a emergencias en instalaciones de seguridad privada.",
+      "categoria": "Procedimientos Operativos",
+      "instalacion": "General (Todas las instalaciones)",
+      "nivel": "basico",
+      "tags": ["emergencias", "protocolos", "evacuación", "primeros auxilios", "incendio"],
+      "objetivos": [
+        "Identificar los tipos de emergencias más comunes en seguridad",
+        "Aplicar el protocolo de 4 pasos ante cualquier incidente",
+        "Conocer los procedimientos específicos para incendio, robo y emergencia médica",
+        "Coordinar efectivamente con servicios de emergencia externos"
+      ],
+      "contenidoBase": "Los protocolos de actuación ante emergencias son fundamentales para el personal de seguridad. El protocolo general se estructura en 4 pasos: Detectar (identificar el tipo y magnitud del incidente), Comunicar (informar a central y supervisor con claridad), Contener (mantener el perímetro sin exponerse innecesariamente) y Colaborar (cooperar con servicios externos). Para incendios: activar alarma, llamar a bomberos (132), iniciar evacuación por rutas señalizadas, nunca usar ascensores. Para robos: no enfrentarse directamente, preservar la escena, memorizar características del sospechoso, esperar a Carabineros (133). Para emergencias médicas: llamar a ambulancia (131), aplicar primeros auxilios básicos si está capacitado, no mover al herido si hay trauma. Los números de emergencia en Chile son: 131 (SAMU), 132 (Bomberos), 133 (Carabineros), 134 (PDI). La comunicación por radio debe ser clara, usando códigos: 10-4 (entendido), 10-20 (ubicación), 10-99 (emergencia). Siempre priorice la vida sobre los bienes materiales.",
+      "conceptosClave": ["4 pasos DCCL", "Números de emergencia", "Evacuación", "Comunicación de radio", "Preservar escena", "Prioridad vida sobre bienes"],
+      "fechaCreacion": "2024-03-21",
+      "activo": true,
+      "stats": { "accesos": 63, "completados": 52, "scorePromedio": 82 },
+      "formatos": {
+        "flashcards": {
+          "habilitado": true,
+          "ajusteManual": false,
+          "tarjetas": [
+            { "pregunta": "¿Cuáles son los 4 pasos del protocolo de emergencia?", "respuesta": "Detectar → Comunicar → Contener → Colaborar" },
+            { "pregunta": "¿A qué número se llama en caso de incendio?", "respuesta": "132 — Cuerpo de Bomberos de Chile" },
+            { "pregunta": "¿Cuál es el código de radio para solicitar ayuda urgente?", "respuesta": "10-99: Emergencia / Solicito apoyo urgente" },
+            { "pregunta": "¿Qué NO se debe hacer ante un robo en progreso?", "respuesta": "No enfrentarse directamente al sospechoso. Preservar la seguridad propia y de terceros, memorizar características y esperar a Carabineros." },
+            { "pregunta": "¿Cuál es el número del SAMU para emergencias médicas?", "respuesta": "131 — SAMU (Servicio de Atención Médica de Urgencia)" },
+            { "pregunta": "¿Qué se prioriza siempre en una emergencia?", "respuesta": "La vida humana siempre tiene prioridad sobre los bienes materiales." }
+          ]
+        },
+        "leccion": { "habilitado": true, "ajusteManual": false },
+        "infografia": { "habilitado": true, "ajusteManual": false },
+        "evaluacion": {
+          "habilitado": true,
+          "ajusteManual": false,
+          "preguntas": [
+            {
+              "pregunta": "¿Cuál es el primer paso del protocolo de emergencia?",
+              "opciones": ["Comunicar", "Detectar", "Contener", "Colaborar"],
+              "correcta": 1,
+              "explicacion": "El primer paso es DETECTAR: identificar el tipo y magnitud del incidente antes de actuar."
+            },
+            {
+              "pregunta": "¿A qué número llama ante una emergencia médica en Chile?",
+              "opciones": ["131", "132", "133", "134"],
+              "correcta": 0,
+              "explicacion": "El 131 corresponde al SAMU (Servicio de Atención Médica de Urgencia), el organismo de emergencias médicas en Chile."
+            },
+            {
+              "pregunta": "Ante un robo en progreso, ¿cuál es la acción correcta?",
+              "opciones": ["Enfrentarse al ladrón", "Disparar al aire", "No enfrentarse, preservar la escena y llamar a Carabineros", "Perseguir al sospechoso"],
+              "correcta": 2,
+              "explicacion": "La seguridad del personal y terceros es prioritaria. No se enfrenta directamente, se preserva la escena, se memoriza la descripción y se llama al 133."
+            },
+            {
+              "pregunta": "¿Qué significa el código de radio 10-4?",
+              "opciones": ["Emergencia urgente", "Fuera de servicio", "Mensaje recibido / Entendido", "Solicito ubicación"],
+              "correcta": 2,
+              "explicacion": "El código 10-4 significa 'Mensaje recibido' o 'Entendido', es la confirmación estándar en comunicaciones de radio."
+            }
+          ]
+        },
+        "podcast": {
+          "habilitado": true,
+          "ajusteManual": false,
+          "modalidad": "simulado",
+          "linkExterno": null
+        }
+      }
+    },
+    {
+      "id": "act003",
+      "titulo": "Control de Acceso y Verificación de Identidad",
+      "descripcion": "Técnicas y procedimientos para el control efectivo de acceso a instalaciones de seguridad.",
+      "categoria": "Procedimientos Operativos",
+      "instalacion": "General (Todas las instalaciones)",
+      "nivel": "basico",
+      "tags": ["control de acceso", "verificación", "identidad", "registro", "portería"],
+      "objetivos": [
+        "Aplicar correctamente los procedimientos de verificación de identidad",
+        "Gestionar el registro de entradas y salidas",
+        "Identificar documentos de identidad válidos en Chile",
+        "Manejar situaciones conflictivas en el control de acceso"
+      ],
+      "contenidoBase": "El control de acceso es una de las funciones más críticas del guardia de seguridad. El procedimiento estándar incluye: 1) Saludar a la persona que se aproxima con actitud profesional y amable. 2) Solicitar documento de identidad válido: Cédula de identidad chilena vigente, Pasaporte, Cédula de residencia. 3) Verificar vigencia del documento y que la fotografía coincida con la persona. 4) Consultar si tiene autorización de ingreso en el sistema o registro. 5) Registrar: nombre completo, RUT, hora de ingreso, destino en la instalación, nombre del contacto interno. 6) Entregar credencial de visitante si aplica. 7) Indicar el acceso autorizado. Para vehículos: verificar autorización, registrar patente, modelo y conductor. Revisar el maletero si el protocolo lo requiere. Situaciones especiales: Persona sin autorización — no permitir el ingreso, contactar al área correspondiente, mantener la calma. Persona agresiva — mantener la calma, llamar refuerzo (no escalar el conflicto), documentar el incidente. El libro de novedades debe estar siempre actualizado con todas las entradas y salidas.",
+      "conceptosClave": ["Verificación de identidad", "Documentos válidos", "Registro de acceso", "Credencial de visitante", "Libro de novedades", "Control vehicular"],
+      "fechaCreacion": "2024-03-21",
+      "activo": true,
+      "stats": { "accesos": 55, "completados": 44, "scorePromedio": 85 },
+      "formatos": {
+        "flashcards": {
+          "habilitado": true,
+          "ajusteManual": false,
+          "tarjetas": [
+            { "pregunta": "¿Qué documentos de identidad son válidos para el control de acceso?", "respuesta": "Cédula de identidad chilena vigente, Pasaporte vigente, Cédula de residencia." },
+            { "pregunta": "¿Qué datos se registran en el control de acceso de visitantes?", "respuesta": "Nombre completo, RUT, hora de ingreso, destino en instalación, nombre del contacto interno." },
+            { "pregunta": "¿Cómo actuar ante una persona sin autorización de ingreso?", "respuesta": "No permitir el ingreso, contactar al área correspondiente para verificar, mantener la calma y documentar el incidente." },
+            { "pregunta": "¿Qué se verifica en el control de vehículos?", "respuesta": "Autorización de ingreso, patente del vehículo, modelo, nombre del conductor y revisión del maletero si el protocolo lo requiere." },
+            { "pregunta": "¿Por qué es importante el libro de novedades en el control de acceso?", "respuesta": "Registra todas las entradas, salidas y eventos relevantes del turno, siendo el registro oficial de lo ocurrido en la instalación." }
+          ]
+        },
+        "leccion": { "habilitado": true, "ajusteManual": false },
+        "infografia": { "habilitado": true, "ajusteManual": false },
+        "evaluacion": {
+          "habilitado": true,
+          "ajusteManual": false,
+          "preguntas": [
+            {
+              "pregunta": "¿Cuál es el primer paso en el procedimiento de control de acceso?",
+              "opciones": ["Pedir el documento", "Registrar en el libro", "Saludar profesionalmente", "Verificar autorización"],
+              "correcta": 2,
+              "explicacion": "El primer paso es saludar a la persona que se aproxima con actitud profesional y amable, lo que establece el tono correcto de la interacción."
+            },
+            {
+              "pregunta": "¿Cuál de estos NO es un documento de identidad válido?",
+              "opciones": ["Cédula de identidad vigente", "Pasaporte", "Licencia de conducir", "Cédula de residencia"],
+              "correcta": 2,
+              "explicacion": "La licencia de conducir no es un documento de identidad oficial aceptado para control de acceso en instalaciones de seguridad."
+            },
+            {
+              "pregunta": "¿Qué hacer ante una persona agresiva en el control de acceso?",
+              "opciones": ["Responder agresivamente", "Mantener la calma, llamar refuerzo y documentar", "Permitir el ingreso para evitar conflicto", "Detener a la persona físicamente"],
+              "correcta": 1,
+              "explicacion": "Mantener la calma es fundamental. Se llama refuerzo sin escalar el conflicto y se documenta el incidente en el libro de novedades."
+            },
+            {
+              "pregunta": "¿Qué datos son OBLIGATORIOS en el registro de vehículos?",
+              "opciones": ["Solo la patente", "Patente, modelo y conductor", "Solo el nombre del conductor", "Color y marca del vehículo"],
+              "correcta": 1,
+              "explicacion": "En el control de vehículos se deben registrar como mínimo la patente, el modelo del vehículo y el nombre del conductor."
+            }
+          ]
+        },
+        "podcast": {
+          "habilitado": true,
+          "ajusteManual": false,
+          "modalidad": "simulado",
+          "linkExterno": null
+        }
+      }
+    }
+  ],
+
+  "stats": {
+    "totalUsuarios": 3,
+    "totalActividades": 3,
+    "totalAccesos": 165,
+    "formatosMasUsados": {
+      "evaluacion": 45,
+      "flashcards": 38,
+      "leccion": 32,
+      "infografia": 28,
+      "podcast": 22
+    }
+  }
+}

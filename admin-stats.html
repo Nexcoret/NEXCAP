@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXCAP — Estadísticas</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dashboard-body">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <span class="logo-icon"><i class="fas fa-shield-halved"></i></span>
+        <div class="logo-text"><span class="logo-title">NEXCAP</span><span class="logo-sub">Administración</span></div>
+      </div>
+      <button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar admin-avatar"><i class="fas fa-user-shield"></i></div>
+      <div class="user-info">
+        <span class="user-name" id="sidebarNombre">Admin</span>
+        <span class="user-role badge-admin">Administrador</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">PANEL PRINCIPAL</div>
+      <a href="dashboard-admin.html" class="nav-item"><i class="fas fa-gauge-high"></i><span>Inicio</span></a>
+      <a href="admin-stats.html" class="nav-item active"><i class="fas fa-chart-line"></i><span>Estadísticas</span></a>
+      <div class="nav-section-label">CONTENIDO</div>
+      <a href="admin-activities.html" class="nav-item"><i class="fas fa-flask"></i><span>Fábrica Didáctica</span></a>
+      <a href="admin-content.html" class="nav-item"><i class="fas fa-file-lines"></i><span>Contenido por Sección</span></a>
+      <a href="admin-media.html" class="nav-item"><i class="fas fa-photo-film"></i><span>Videos y Podcasts</span></a>
+      <div class="nav-section-label">USUARIOS</div>
+      <a href="admin-users.html" class="nav-item"><i class="fas fa-users"></i><span>Gestión de Usuarios</span></a>
+      <div class="nav-section-label">PLATAFORMA</div>
+      <a href="dashboard-user.html" class="nav-item" target="_blank"><i class="fas fa-eye"></i><span>Vista de Usuario</span></a>
+      <a href="#" class="nav-item" onclick="cerrarSesion()"><i class="fas fa-right-from-bracket"></i><span>Cerrar Sesión</span></a>
+    </nav>
+  </aside>
+
+  <main class="main-content" id="mainContent">
+    <div class="content-header">
+      <div>
+        <h1 class="content-title"><i class="fas fa-chart-line me-2 text-warning"></i>Panel de Estadísticas</h1>
+        <p class="content-subtitle">Actividad de usuarios y progreso en la plataforma</p>
+      </div>
+      <button class="btn btn-outline-secondary btn-sm" onclick="actualizarEstadisticas()">
+        <i class="fas fa-rotate-right me-1"></i>Actualizar
+      </button>
+    </div>
+
+    <!-- KPI cards -->
+    <div class="row g-4 mb-4" id="kpiCards"></div>
+
+    <!-- Actividades + Formatos -->
+    <div class="row g-4 mb-4">
+      <div class="col-lg-7">
+        <div class="content-card">
+          <div class="card-header-custom">
+            <h6><i class="fas fa-flask me-2"></i>Actividades más Accedidas</h6>
+          </div>
+          <div id="statsActividades">
+            <div class="text-center py-4 text-muted"><i class="fas fa-spinner fa-spin"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="content-card">
+          <div class="card-header-custom">
+            <h6><i class="fas fa-layer-group me-2"></i>Formatos más Utilizados</h6>
+          </div>
+          <div id="statsFormatos">
+            <div class="text-center py-4 text-muted"><i class="fas fa-spinner fa-spin"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progreso por usuario + contenido por sección -->
+    <div class="row g-4">
+      <div class="col-lg-7">
+        <div class="content-card">
+          <div class="card-header-custom">
+            <h6><i class="fas fa-users me-2"></i>Progreso por Usuario</h6>
+          </div>
+          <div id="statsUsuarios">
+            <div class="text-center py-4 text-muted"><i class="fas fa-spinner fa-spin"></i></div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="content-card">
+          <div class="card-header-custom">
+            <h6><i class="fas fa-database me-2"></i>Contenido por Sección</h6>
+          </div>
+          <div id="statsContenido">
+            <div class="text-center py-4 text-muted"><i class="fas fa-spinner fa-spin"></i></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/stats.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+      await inicializarDatos();
+      const sesion = obtenerSesion();
+      if (!sesion || sesion.perfil !== 'administrador') { window.location.href = 'index.html'; return; }
+      document.getElementById('sidebarNombre').textContent = sesion.nombre || 'Administrador';
+      document.getElementById('sidebarToggle').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.toggle('collapsed');
+        document.getElementById('mainContent').classList.toggle('expanded');
+      });
+      actualizarEstadisticas();
+    });
+
+    function actualizarEstadisticas() {
+      renderEstadisticas();
+    }
+  </script>
+</body>
+</html>

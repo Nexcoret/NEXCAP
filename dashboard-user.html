@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXCAP — Portal de Capacitación</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="app-layout">
+  <!-- Sidebar -->
+  <nav class="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo-icon"><i class="fas fa-shield-alt"></i></div>
+      <div>
+        <div class="sidebar-logo-text">NEXCAP</div>
+        <div class="sidebar-logo-sub">Portal de Capacitación</div>
+      </div>
+    </div>
+
+    <div class="sidebar-user">
+      <div class="sidebar-user-avatar" id="sidebar-user-avatar">JC</div>
+      <div>
+        <div class="sidebar-user-name" id="sidebar-user-name">Cargando...</div>
+        <div class="sidebar-user-role" id="sidebar-user-role">guardia</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-section">Principal</div>
+      <button class="nav-item active" onclick="mostrarSeccion('inicio')">
+        <i class="fas fa-home"></i> Inicio
+      </button>
+
+      <div class="sidebar-section">Contenido</div>
+      <button class="nav-item" onclick="mostrarSeccion('materiales')">
+        <i class="fas fa-file-alt"></i> Material de Apoyo
+      </button>
+      <button class="nav-item" onclick="mostrarSeccion('legal')">
+        <i class="fas fa-balance-scale"></i> Marco Legal
+      </button>
+      <button class="nav-item" onclick="mostrarSeccion('conceptos')">
+        <i class="fas fa-book"></i> Conceptos
+      </button>
+      <button class="nav-item" onclick="mostrarSeccion('media')">
+        <i class="fas fa-play-circle"></i> Videos y Podcasts
+      </button>
+
+      <div class="sidebar-section">Aprendizaje</div>
+      <button class="nav-item" onclick="mostrarSeccion('modulos')">
+        <i class="fas fa-graduation-cap"></i> Módulos Didácticos
+      </button>
+      <button class="nav-item" onclick="mostrarSeccion('recursos')">
+        <i class="fas fa-download"></i> Recursos
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="btn-logout" onclick="cerrarSesion()">
+        <i class="fas fa-sign-out-alt"></i> Cerrar sesión
+      </button>
+    </div>
+  </nav>
+
+  <!-- Contenido principal -->
+  <div class="main-content">
+    <header class="topbar">
+      <div class="topbar-title" id="topbar-titulo">Inicio</div>
+      <div class="topbar-actions">
+        <span class="badge-instalacion" id="topbar-instalacion">Cargando...</span>
+      </div>
+    </header>
+
+    <main class="page-content" id="page-content">
+      <!-- El contenido se carga dinámicamente -->
+    </main>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+<script src="js/didactic-factory.js"></script>
+<script src="js/formats.js"></script>
+<script src="js/admin.js"></script>
+<script src="js/content.js"></script>
+
+<script>
+  /* --- Sesión y datos de usuario --- */
+  let sesionActual = null;
+
+  document.addEventListener('DOMContentLoaded', async () => {
+    await inicializarDatos();
+    sesionActual = protegerPagina('usuario');
+    if (!sesionActual) return;
+    inicializarSidebar(sesionActual);
+    mostrarSeccion('inicio');
+  });
+
+  /* --- Navegación entre secciones --- */
+  function mostrarSeccion(seccion) {
+    // Actualizar nav activo
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    event?.currentTarget?.classList.add('active');
+
+    const titulos = {
+      inicio: 'Inicio',
+      materiales: 'Material de Apoyo',
+      legal: 'Marco Legal',
+      conceptos: 'Glosario de Conceptos',
+      media: 'Videos y Podcasts',
+      modulos: 'Módulos Didácticos',
+      recursos: 'Recursos Descargables'
+    };
+
+    document.getElementById('topbar-titulo').textContent = titulos[seccion] || seccion;
+    const contenedor = document.getElementById('page-content');
+    contenedor.innerHTML = '';
+
+    const renderMapa = {
+      inicio: renderInicio,
+      materiales: () => { contenedor.innerHTML = '<div id="sec">'; renderMateriales(contenedor); },
+      legal: () => { contenedor.innerHTML = '<div>'; renderMarcoLegal(contenedor); },
+      conceptos: () => { contenedor.innerHTML = '<div>'; renderGlosario(contenedor); },
+      media: () => { contenedor.innerHTML = '<div>'; renderMedia(contenedor); },
+      modulos: renderModulos,
+      recursos: () => { contenedor.innerHTML = '<div>'; renderRecursos(contenedor); }
+    };
+
+    if (renderMapa[seccion]) renderMapa[seccion]();
+  }
+
+  /* --- INICIO: Dashboard principal --- */
+  function renderInicio() {
+    const contenedor = document.getElementById('page-content');
+    const nombre = (sesionActual.nombre || '').split(' ')[0];
+    const actividades = cargarActividades().filter(a => a.activo !== false);
+    const hora = new Date().getHours();
+    const saludo = hora < 12 ? 'Buenos días' : hora < 19 ? 'Buenas tardes' : 'Buenas noches';
+
+    contenedor.innerHTML = `
+      <!-- Banner bienvenida -->
+      <div class="bienvenida-banner mb-4">
+        <div>
+          <div class="bienvenida-title">${saludo}, ${nombre} 👋</div>
+          <div class="bienvenida-sub">Bienvenido a tu plataforma de capacitación NEXCAP · ${new Date().toLocaleDateString('es-CL', {weekday:'long', day:'numeric', month:'long'})}</div>
+          <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+            <button class="btn btn-primary" onclick="mostrarSeccion('modulos')">
+              <i class="fas fa-play"></i> Iniciar capacitación
+            </button>
+            <button class="btn btn-outline" onclick="mostrarSeccion('legal')" style="border-color:rgba(255,255,255,0.2);color:white">
+              <i class="fas fa-balance-scale"></i> Marco legal
+            </button>
+          </div>
+        </div>
+        <div class="bienvenida-icon"><i class="fas fa-shield-alt"></i></div>
+      </div>
+
+      <!-- Stats rápidas -->
+      <div class="stats-grid mb-4">
+        <div class="stat-card rojo fade-in-up delay-1">
+          <div class="stat-icon rojo"><i class="fas fa-graduation-cap"></i></div>
+          <div>
+            <div class="stat-valor">${actividades.length}</div>
+            <div class="stat-label">Módulos disponibles</div>
+          </div>
+        </div>
+        <div class="stat-card verde fade-in-up delay-2">
+          <div class="stat-icon verde"><i class="fas fa-layer-group"></i></div>
+          <div>
+            <div class="stat-valor">5</div>
+            <div class="stat-label">Formatos de aprendizaje</div>
+          </div>
+        </div>
+        <div class="stat-card azul fade-in-up delay-3">
+          <div class="stat-icon azul"><i class="fas fa-play-circle"></i></div>
+          <div>
+            <div class="stat-valor">${cargarMedia().length}</div>
+            <div class="stat-label">Videos y podcasts</div>
+          </div>
+        </div>
+        <div class="stat-card amarillo fade-in-up delay-4">
+          <div class="stat-icon amarillo"><i class="fas fa-download"></i></div>
+          <div>
+            <div class="stat-valor">${cargarContenidoSeccion('recursos').length}</div>
+            <div class="stat-label">Recursos disponibles</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Módulos rápidos -->
+      <h2 style="font-family:var(--fuente-titulo);font-size:18px;font-weight:700;margin-bottom:16px;color:var(--negro)">
+        <i class="fas fa-rocket" style="color:var(--rojo);margin-right:8px"></i>Acceso rápido
+      </h2>
+      <div class="modulos-nav-grid mb-4">
+        <div class="modulo-nav-card fade-in-up delay-1" onclick="mostrarSeccion('materiales')">
+          <div class="modulo-nav-icon"><i class="fas fa-file-alt"></i></div>
+          <div>
+            <div class="modulo-nav-title">Material de Apoyo</div>
+            <div class="modulo-nav-desc">Procedimientos operativos, funciones del guardia y protocolos de actuación</div>
+          </div>
+        </div>
+        <div class="modulo-nav-card fade-in-up delay-2" onclick="mostrarSeccion('legal')">
+          <div class="modulo-nav-icon"><i class="fas fa-balance-scale"></i></div>
+          <div>
+            <div class="modulo-nav-title">Marco Legal</div>
+            <div class="modulo-nav-desc">Nueva Ley N° 21.659 de Seguridad Privada y normativa vigente en Chile</div>
+          </div>
+        </div>
+        <div class="modulo-nav-card fade-in-up delay-3" onclick="mostrarSeccion('conceptos')">
+          <div class="modulo-nav-icon"><i class="fas fa-book"></i></div>
+          <div>
+            <div class="modulo-nav-title">Glosario</div>
+            <div class="modulo-nav-desc">Conceptos clave de la seguridad privada en Chile con definiciones claras</div>
+          </div>
+        </div>
+        <div class="modulo-nav-card fade-in-up delay-4" onclick="mostrarSeccion('media')">
+          <div class="modulo-nav-icon"><i class="fas fa-play-circle"></i></div>
+          <div>
+            <div class="modulo-nav-title">Videos y Podcasts</div>
+            <div class="modulo-nav-desc">Contenido multimedia educativo organizado por categoría e instalación</div>
+          </div>
+        </div>
+        <div class="modulo-nav-card fade-in-up delay-5" onclick="mostrarSeccion('modulos')">
+          <div class="modulo-nav-icon"><i class="fas fa-graduation-cap"></i></div>
+          <div>
+            <div class="modulo-nav-title">Módulos Didácticos</div>
+            <div class="modulo-nav-desc">5 formatos de aprendizaje interactivos: flashcards, lección, infografía, evaluación y podcast</div>
+          </div>
+        </div>
+        <div class="modulo-nav-card fade-in-up delay-5" onclick="mostrarSeccion('recursos')">
+          <div class="modulo-nav-icon"><i class="fas fa-download"></i></div>
+          <div>
+            <div class="modulo-nav-title">Recursos</div>
+            <div class="modulo-nav-desc">Documentos, formularios y archivos para descargar</div>
+          </div>
+        </div>
+      </div>`;
+  }
+
+  /* --- MÓDULOS DIDÁCTICOS --- */
+  function renderModulos() {
+    const contenedor = document.getElementById('page-content');
+    const actividades = cargarActividades().filter(a => a.activo !== false);
+
+    if (!actividades.length) {
+      contenedor.innerHTML = `
+        <div class="text-center" style="padding:80px 20px;color:var(--gris-claro)">
+          <i class="fas fa-graduation-cap" style="font-size:64px;margin-bottom:16px;display:block"></i>
+          <h3 style="font-size:20px;color:var(--negro);margin-bottom:8px">Sin módulos disponibles</h3>
+          <p>El administrador aún no ha cargado módulos de capacitación.</p>
+        </div>`;
+      return;
+    }
+
+    const categorias = [...new Set(actividades.map(a => a.categoria))];
+
+    contenedor.innerHTML = `
+      <!-- Descripción de formatos -->
+      <div class="card mb-4 fade-in" style="background:linear-gradient(135deg,var(--negro-medio),var(--gris-oscuro));border:none">
+        <div class="card-body" style="padding:24px">
+          <h3 style="font-family:var(--fuente-titulo);font-size:18px;color:white;margin-bottom:16px">
+            <i class="fas fa-magic" style="color:var(--rojo-claro);margin-right:8px"></i>5 Formas de Aprender
+          </h3>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px">
+            ${[
+              { icono:'fa-layer-group', nombre:'Flashcards', desc:'Tarjetas interactivas', color:'#FFB800' },
+              { icono:'fa-book-open', nombre:'Lección', desc:'Texto estructurado', color:'#0099CC' },
+              { icono:'fa-project-diagram', nombre:'Infografía', desc:'Visual interactivo', color:'#00C851' },
+              { icono:'fa-tasks', nombre:'Evaluación', desc:'Quiz con feedback', color:'#FF6B35' },
+              { icono:'fa-headphones', nombre:'Podcast', desc:'Narración de audio', color:'#CC0000' }
+            ].map(f => `
+              <div style="background:rgba(255,255,255,0.05);border-radius:10px;padding:14px;text-align:center">
+                <i class="fas ${f.icono}" style="font-size:24px;color:${f.color};margin-bottom:8px;display:block"></i>
+                <div style="font-family:var(--fuente-titulo);font-size:13px;color:white;font-weight:600">${f.nombre}</div>
+                <div style="font-size:11px;color:rgba(255,255,255,0.5)">${f.desc}</div>
+              </div>`).join('')}
+          </div>
+        </div>
+      </div>
+
+      <!-- Listado de módulos por categoría -->
+      ${categorias.map(cat => {
+        const catActs = actividades.filter(a => a.categoria === cat);
+        return `
+          <div class="mb-4">
+            <h3 style="font-family:var(--fuente-titulo);font-size:14px;font-weight:700;letter-spacing:1px;
+              text-transform:uppercase;color:var(--gris-claro);margin-bottom:16px;padding-bottom:8px;
+              border-bottom:1px solid rgba(0,0,0,0.08)">${cat}</h3>
+            <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px">
+              ${catActs.map((act, i) => {
+                const nivelColors = { basico: 'badge-verde', intermedio: 'badge-azul', avanzado: 'badge-rojo' };
+                const nivelLabels = { basico: 'Básico', intermedio: 'Intermedio', avanzado: 'Avanzado' };
+                return `
+                  <div class="card actividad-admin-card fade-in-up delay-${Math.min(i+1,5)}" style="cursor:pointer;border-left:4px solid var(--rojo)"
+                       onclick="abrirActividad('${act.id}')">
+                    <div style="display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px">
+                      <div class="actividad-admin-title">${act.titulo}</div>
+                      <span class="badge ${nivelColors[act.nivel] || 'badge-gris'}">${nivelLabels[act.nivel] || act.nivel}</span>
+                    </div>
+                    <p style="font-size:13px;color:var(--gris-claro);margin-bottom:14px;line-height:1.5">${act.descripcion || ''}</p>
+                    <div class="d-flex gap-2 flex-wrap mb-3">
+                      ${(act.tags || []).slice(0,3).map(tag => `<span class="badge badge-gris">${tag}</span>`).join('')}
+                    </div>
+                    <div class="d-flex align-center justify-between">
+                      <div style="font-size:11px;color:var(--gris-claro)">
+                        <i class="fas fa-users"></i> ${act.stats?.accesos || 0} accesos
+                        <span style="margin:0 6px">·</span>
+                        <i class="fas fa-check"></i> ${act.stats?.scorePromedio || 0}% score
+                      </div>
+                      <button class="btn btn-primary btn-sm">
+                        <i class="fas fa-play"></i> Iniciar
+                      </button>
+                    </div>
+                  </div>`;
+              }).join('')}
+            </div>
+          </div>`;
+      }).join('')}`;
+  }
+
+  /* --- Abre una actividad y muestra el selector de formatos --- */
+  function abrirActividad(actividadId) {
+    const actividades = cargarActividades();
+    const act = actividades.find(a => a.id === actividadId);
+    if (!act) return;
+
+    window._actividadActual = actividadId;
+
+    // Registrar acceso
+    if (!act.stats) act.stats = { accesos: 0, completados: 0, scorePromedio: 0 };
+    act.stats.accesos++;
+    guardarActividad(act);
+
+    const contenedor = document.getElementById('page-content');
+    document.getElementById('topbar-titulo').textContent = act.titulo;
+
+    const formatos = [
+      { id: 'flashcards', icono: 'fa-layer-group', nombre: 'Flashcards', desc: 'Tarjetas pregunta-respuesta', color: '#FFB800', bg: 'rgba(255,184,0,0.1)' },
+      { id: 'leccion', icono: 'fa-book-open', nombre: 'Lección', desc: 'Lectura estructurada', color: '#0099CC', bg: 'rgba(0,153,204,0.1)' },
+      { id: 'infografia', icono: 'fa-project-diagram', nombre: 'Infografía', desc: 'Timeline visual', color: '#00C851', bg: 'rgba(0,200,81,0.1)' },
+      { id: 'evaluacion', icono: 'fa-tasks', nombre: 'Evaluación', desc: 'Quiz con retroalimentación', color: '#FF6B35', bg: 'rgba(255,107,53,0.1)' },
+      { id: 'podcast', icono: 'fa-headphones', nombre: 'Podcast', desc: 'Narración de audio', color: '#CC0000', bg: 'rgba(204,0,0,0.1)' }
+    ].filter(f => !act.formatos?.[f.id] || act.formatos[f.id].habilitado !== false);
+
+    contenedor.innerHTML = `
+      <!-- Breadcrumb -->
+      <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gris-claro);margin-bottom:20px">
+        <button onclick="mostrarSeccion('modulos')" style="background:none;border:none;color:var(--rojo);cursor:pointer;font-size:13px">
+          <i class="fas fa-arrow-left"></i> Módulos
+        </button>
+        <span>/</span>
+        <span>${act.titulo}</span>
+      </div>
+
+      <!-- Header de la actividad -->
+      <div class="card mb-4 fade-in" style="border-left:4px solid var(--rojo)">
+        <div class="card-body">
+          <div class="d-flex align-center justify-between flex-wrap gap-2">
+            <div>
+              <div style="font-family:var(--fuente-titulo);font-size:22px;font-weight:700;margin-bottom:6px">${act.titulo}</div>
+              <div style="font-size:13px;color:var(--gris-claro)">${act.descripcion || ''}</div>
+              <div class="d-flex gap-2 mt-2">
+                <span class="badge badge-rojo">${act.categoria}</span>
+                <span class="badge badge-gris">${act.instalacion || 'General'}</span>
+              </div>
+            </div>
+          </div>
+          ${act.objetivos?.length ? `
+            <div style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(0,0,0,0.06)">
+              <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--gris-claro);margin-bottom:8px">
+                Objetivos de aprendizaje
+              </div>
+              <ul style="padding-left:20px;margin:0">
+                ${act.objetivos.map(obj => `<li style="font-size:13px;color:var(--negro);margin-bottom:4px">${obj}</li>`).join('')}
+              </ul>
+            </div>` : ''}
+        </div>
+      </div>
+
+      <!-- Selector de formato -->
+      <h3 style="font-family:var(--fuente-titulo);font-size:16px;font-weight:600;margin-bottom:16px">
+        <i class="fas fa-magic" style="color:var(--rojo);margin-right:8px"></i>Elige cómo quieres aprender
+      </h3>
+      <div class="formatos-grid mb-4">
+        ${formatos.map(f => `
+          <div class="formato-card" onclick="iniciarFormato('${f.id}')">
+            <div class="formato-icon" style="background:${f.bg}">
+              <i class="fas ${f.icono}" style="color:${f.color}"></i>
+            </div>
+            <div class="formato-nombre">${f.nombre}</div>
+            <div class="formato-desc">${f.desc}</div>
+          </div>`).join('')}
+      </div>
+
+      <!-- Área de contenido del formato -->
+      <div id="formato-contenido"></div>`;
+
+    window.volverModulos = () => mostrarSeccion('modulos');
+    window._actividadData = act;
+  }
+
+  /* --- Inicia el formato seleccionado --- */
+  function iniciarFormato(formatoId) {
+    const act = window._actividadData;
+    if (!act) return;
+
+    // Generar formatos desde la fábrica si no existen
+    const generados = window.FabricaDidactica.generarTodos(act);
+    const contenedor = document.getElementById('formato-contenido');
+    contenedor.innerHTML = '';
+
+    // Scroll al área de contenido
+    contenedor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+    // Resaltar formato seleccionado
+    document.querySelectorAll('.formato-card').forEach(c => c.classList.remove('selected'));
+    event?.currentTarget?.classList.add('selected');
+
+    switch (formatoId) {
+      case 'flashcards':
+        const tarjetas = act.formatos?.flashcards?.tarjetas?.length
+          ? act.formatos.flashcards.tarjetas
+          : generados.flashcards;
+        window.Formatos.renderFlashcards(contenedor, tarjetas, act.titulo);
+        break;
+
+      case 'leccion':
+        const secciones = generados.leccion;
+        window.Formatos.renderLeccion(contenedor, secciones, act.titulo);
+        break;
+
+      case 'infografia':
+        const items = generados.infografia;
+        window.Formatos.renderInfografia(contenedor, items, act.titulo);
+        break;
+
+      case 'evaluacion':
+        const preguntas = act.formatos?.evaluacion?.preguntas?.length
+          ? act.formatos.evaluacion.preguntas
+          : generados.evaluacion;
+        window.Formatos.renderEvaluacion(contenedor, preguntas, act.titulo);
+        break;
+
+      case 'podcast':
+        const podcastData = generados.podcast;
+        window.Formatos.renderPodcast(contenedor, podcastData, act.titulo);
+        break;
+    }
+
+    registrarProgreso(act.id, formatoId, null);
+  }
+
+  // Exponer funciones al scope global
+  window.mostrarSeccion = mostrarSeccion;
+  window.abrirActividad = abrirActividad;
+  window.iniciarFormato = iniciarFormato;
+</script>
+</body>
+</html>

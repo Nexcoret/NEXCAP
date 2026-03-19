@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXCAP — Gestión de Usuarios</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dashboard-body">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <span class="logo-icon"><i class="fas fa-shield-halved"></i></span>
+        <div class="logo-text"><span class="logo-title">NEXCAP</span><span class="logo-sub">Administración</span></div>
+      </div>
+      <button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar admin-avatar"><i class="fas fa-user-shield"></i></div>
+      <div class="user-info">
+        <span class="user-name" id="sidebarNombre">Admin</span>
+        <span class="user-role badge-admin">Administrador</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">PANEL PRINCIPAL</div>
+      <a href="dashboard-admin.html" class="nav-item"><i class="fas fa-gauge-high"></i><span>Inicio</span></a>
+      <a href="admin-stats.html" class="nav-item"><i class="fas fa-chart-line"></i><span>Estadísticas</span></a>
+      <div class="nav-section-label">CONTENIDO</div>
+      <a href="admin-activities.html" class="nav-item"><i class="fas fa-flask"></i><span>Fábrica Didáctica</span></a>
+      <a href="admin-content.html" class="nav-item"><i class="fas fa-file-lines"></i><span>Contenido por Sección</span></a>
+      <a href="admin-media.html" class="nav-item"><i class="fas fa-photo-film"></i><span>Videos y Podcasts</span></a>
+      <div class="nav-section-label">USUARIOS</div>
+      <a href="admin-users.html" class="nav-item active"><i class="fas fa-users"></i><span>Gestión de Usuarios</span></a>
+      <div class="nav-section-label">PLATAFORMA</div>
+      <a href="dashboard-user.html" class="nav-item" target="_blank"><i class="fas fa-eye"></i><span>Vista de Usuario</span></a>
+      <a href="#" class="nav-item" onclick="cerrarSesion()"><i class="fas fa-right-from-bracket"></i><span>Cerrar Sesión</span></a>
+    </nav>
+  </aside>
+
+  <main class="main-content" id="mainContent">
+    <div class="content-header">
+      <div>
+        <h1 class="content-title"><i class="fas fa-users-gear me-2" style="color:#6a1b9a"></i>Gestión de Usuarios</h1>
+        <p class="content-subtitle">Administra cuentas del personal — guardias y supervisores</p>
+      </div>
+      <button class="btn btn-danger" onclick="abrirModalUsuario()">
+        <i class="fas fa-user-plus me-2"></i>Nuevo Usuario
+      </button>
+    </div>
+
+    <!-- Resumen por perfil -->
+    <div class="row g-3 mb-4" id="resumenPerfiles"></div>
+
+    <!-- Tabla de usuarios -->
+    <div class="content-card">
+      <div class="card-header-custom">
+        <h6><i class="fas fa-list me-2"></i>Personal Registrado</h6>
+        <input type="text" id="buscarUsuario" class="form-control form-control-sm" placeholder="Buscar por nombre o RUT..." style="width:220px" oninput="filtrarUsuarios()">
+      </div>
+      <div id="tablaUsuarios">
+        <div class="text-center py-4 text-muted"><i class="fas fa-spinner fa-spin"></i></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Usuario -->
+  <div class="modal fade" id="modalUsuario" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content nexcap-modal">
+        <div class="modal-header nexcap-modal-header">
+          <h5 class="modal-title" id="modalUsuarioTitulo"><i class="fas fa-user-plus me-2"></i>Nuevo Usuario</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <input type="hidden" id="userId">
+          <div class="row g-3">
+            <div class="col-12">
+              <label class="form-label fw-bold">Nombre Completo *</label>
+              <input type="text" id="userNombre" class="form-control" placeholder="Ej: Juan Pablo Pérez">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold">RUT *</label>
+              <input type="text" id="userRut" class="form-control" placeholder="12345678-9">
+              <small class="text-muted">Formato: 12345678-9 (sin puntos)</small>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold">Contraseña *</label>
+              <input type="text" id="userPassword" class="form-control" placeholder="Mínimo 6 caracteres">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold">Perfil</label>
+              <select id="userPerfil" class="form-select">
+                <option value="guardia">Guardia</option>
+                <option value="supervisor">Supervisor</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold">Instalación Asignada</label>
+              <select id="userInstalacion" class="form-select">
+                <option value="">Sin asignar</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-bold">Email (opcional)</label>
+              <input type="email" id="userEmail" class="form-control" placeholder="usuario@empresa.cl">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer nexcap-modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button class="btn btn-danger" onclick="guardarUsuario()">
+            <i class="fas fa-save me-2"></i>Guardar Usuario
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Detalle Usuario -->
+  <div class="modal fade" id="modalDetalleUsuario" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content nexcap-modal">
+        <div class="modal-header nexcap-modal-header">
+          <h5 class="modal-title">Detalle del Usuario</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4" id="detalleUsuarioBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+  <script src="js/auth.js"></script>
+
+  <script>
+    let todosUsuarios = [];
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await inicializarDatos();
+      const sesion = obtenerSesion();
+      if (!sesion || sesion.perfil !== 'administrador') { window.location.href = 'index.html'; return; }
+      document.getElementById('sidebarNombre').textContent = sesion.nombre || 'Administrador';
+      document.getElementById('sidebarToggle').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.toggle('collapsed');
+        document.getElementById('mainContent').classList.toggle('expanded');
+      });
+      cargarInstalacionesSelect();
+      renderUsuarios();
+    });
+
+    function cargarInstalacionesSelect() {
+      const instalaciones = JSON.parse(localStorage.getItem('nexcap_instalaciones') || '[]');
+      const sel = document.getElementById('userInstalacion');
+      instalaciones.forEach(i => {
+        const opt = document.createElement('option');
+        opt.value = i.nombre || i;
+        opt.textContent = i.nombre || i;
+        sel.appendChild(opt);
+      });
+    }
+
+    function renderUsuarios() {
+      todosUsuarios = JSON.parse(localStorage.getItem('nexcap_usuarios') || '[]');
+      const guardias = todosUsuarios.filter(u => u.perfil !== 'supervisor').length;
+      const supervisores = todosUsuarios.filter(u => u.perfil === 'supervisor').length;
+
+      // Resumen
+      document.getElementById('resumenPerfiles').innerHTML = `
+        <div class="col-6 col-md-3">
+          <div class="stat-card"><div class="stat-icon" style="background:var(--rojo-light)"><i class="fas fa-users" style="color:var(--rojo)"></i></div>
+            <div class="stat-info"><span class="stat-number">${todosUsuarios.length}</span><span class="stat-label">Total</span></div></div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card"><div class="stat-icon" style="background:#e3f2fd"><i class="fas fa-user-tie" style="color:#1565c0"></i></div>
+            <div class="stat-info"><span class="stat-number">${supervisores}</span><span class="stat-label">Supervisores</span></div></div>
+        </div>
+        <div class="col-6 col-md-3">
+          <div class="stat-card"><div class="stat-icon" style="background:#e8f5e9"><i class="fas fa-shield-halved" style="color:#2e7d32"></i></div>
+            <div class="stat-info"><span class="stat-number">${guardias}</span><span class="stat-label">Guardias</span></div></div>
+        </div>`;
+
+      mostrarTablaUsuarios(todosUsuarios);
+    }
+
+    function mostrarTablaUsuarios(lista) {
+      const el = document.getElementById('tablaUsuarios');
+      if (lista.length === 0) {
+        el.innerHTML = `<div class="text-center py-5">
+          <i class="fas fa-users fa-3x text-muted mb-3 d-block"></i>
+          <p class="text-muted">No hay usuarios registrados.</p>
+          <button class="btn btn-danger" onclick="abrirModalUsuario()"><i class="fas fa-user-plus me-2"></i>Crear primer usuario</button>
+        </div>`;
+        return;
+      }
+      el.innerHTML = `<div class="table-responsive">
+        <table class="table nexcap-table">
+          <thead><tr>
+            <th>Usuario</th><th>RUT</th><th>Perfil</th><th>Instalación</th><th>Progreso</th><th>Acciones</th>
+          </tr></thead>
+          <tbody>
+            ${lista.map(u => {
+              const progreso = JSON.parse(localStorage.getItem(`nexcap_progreso_${u.id}`) || '{}');
+              const completados = Object.keys(progreso).filter(k => progreso[k].completado).length;
+              const totalActs = JSON.parse(localStorage.getItem('nexcap_actividades') || '[]').length;
+              return `<tr>
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="li-avatar" style="flex-shrink:0">${(u.nombre || 'U').charAt(0).toUpperCase()}</div>
+                    <div>
+                      <strong>${u.nombre}</strong>
+                      ${u.email ? `<small class="text-muted d-block">${u.email}</small>` : ''}
+                    </div>
+                  </div>
+                </td>
+                <td><code>${u.rut}</code></td>
+                <td><span class="badge ${u.perfil === 'supervisor' ? 'bg-warning text-dark' : 'bg-secondary'}">${u.perfil || 'guardia'}</span></td>
+                <td>${u.instalacion || '<span class="text-muted">Sin asignar</span>'}</td>
+                <td>
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="progress flex-fill" style="height:6px;min-width:60px">
+                      <div class="progress-bar bg-success" style="width:${totalActs > 0 ? Math.round(completados/totalActs*100) : 0}%"></div>
+                    </div>
+                    <small class="text-muted">${completados}/${totalActs}</small>
+                  </div>
+                </td>
+                <td>
+                  <div class="d-flex gap-1">
+                    <button class="btn btn-sm btn-outline-primary" onclick="verDetalleUsuario('${u.id}')" title="Ver detalle"><i class="fas fa-eye"></i></button>
+                    <button class="btn btn-sm btn-outline-warning" onclick="editarUsuario('${u.id}')" title="Editar"><i class="fas fa-pen"></i></button>
+                    <button class="btn btn-sm btn-outline-danger" onclick="eliminarUsuario('${u.id}')" title="Eliminar"><i class="fas fa-trash"></i></button>
+                  </div>
+                </td>
+              </tr>`;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>`;
+    }
+
+    function filtrarUsuarios() {
+      const q = document.getElementById('buscarUsuario').value.toLowerCase();
+      const filtrados = todosUsuarios.filter(u =>
+        (u.nombre || '').toLowerCase().includes(q) ||
+        (u.rut || '').toLowerCase().includes(q) ||
+        (u.instalacion || '').toLowerCase().includes(q)
+      );
+      mostrarTablaUsuarios(filtrados);
+    }
+
+    function abrirModalUsuario() {
+      document.getElementById('userId').value = '';
+      document.getElementById('userNombre').value = '';
+      document.getElementById('userRut').value = '';
+      document.getElementById('userPassword').value = '';
+      document.getElementById('userPerfil').value = 'guardia';
+      document.getElementById('userInstalacion').value = '';
+      document.getElementById('userEmail').value = '';
+      document.getElementById('modalUsuarioTitulo').innerHTML = '<i class="fas fa-user-plus me-2"></i>Nuevo Usuario';
+      new bootstrap.Modal(document.getElementById('modalUsuario')).show();
+    }
+
+    function editarUsuario(id) {
+      const usuarios = JSON.parse(localStorage.getItem('nexcap_usuarios') || '[]');
+      const u = usuarios.find(x => x.id === id);
+      if (!u) return;
+      document.getElementById('userId').value = u.id;
+      document.getElementById('userNombre').value = u.nombre || '';
+      document.getElementById('userRut').value = u.rut || '';
+      document.getElementById('userPassword').value = u.password || '';
+      document.getElementById('userPerfil').value = u.perfil || 'guardia';
+      document.getElementById('userInstalacion').value = u.instalacion || '';
+      document.getElementById('userEmail').value = u.email || '';
+      document.getElementById('modalUsuarioTitulo').innerHTML = '<i class="fas fa-pen me-2"></i>Editar Usuario';
+      new bootstrap.Modal(document.getElementById('modalUsuario')).show();
+    }
+
+    function guardarUsuario() {
+      const nombre = document.getElementById('userNombre').value.trim();
+      const rut = document.getElementById('userRut').value.trim();
+      const password = document.getElementById('userPassword').value.trim();
+      if (!nombre || !rut || !password) {
+        mostrarToast('Nombre, RUT y contraseña son obligatorios.', 'error'); return;
+      }
+
+      const usuario = {
+        id: document.getElementById('userId').value || generarId(),
+        nombre,
+        rut,
+        password,
+        perfil: document.getElementById('userPerfil').value,
+        instalacion: document.getElementById('userInstalacion').value,
+        email: document.getElementById('userEmail').value.trim(),
+        fechaCreacion: new Date().toISOString()
+      };
+
+      let usuarios = JSON.parse(localStorage.getItem('nexcap_usuarios') || '[]');
+      // Verificar RUT duplicado solo en creación
+      if (!document.getElementById('userId').value) {
+        if (usuarios.find(u => u.rut === rut)) {
+          mostrarToast('Ya existe un usuario con ese RUT.', 'error'); return;
+        }
+      }
+      const idx = usuarios.findIndex(x => x.id === usuario.id);
+      if (idx >= 0) usuarios[idx] = usuario; else usuarios.push(usuario);
+      localStorage.setItem('nexcap_usuarios', JSON.stringify(usuarios));
+
+      bootstrap.Modal.getInstance(document.getElementById('modalUsuario')).hide();
+      renderUsuarios();
+      mostrarToast('Usuario guardado correctamente.', 'success');
+    }
+
+    function eliminarUsuario(id) {
+      if (!confirm('¿Eliminar este usuario? Se perderá todo su progreso.')) return;
+      let usuarios = JSON.parse(localStorage.getItem('nexcap_usuarios') || '[]');
+      usuarios = usuarios.filter(x => x.id !== id);
+      localStorage.setItem('nexcap_usuarios', JSON.stringify(usuarios));
+      localStorage.removeItem(`nexcap_progreso_${id}`);
+      renderUsuarios();
+      mostrarToast('Usuario eliminado.', 'info');
+    }
+
+    function verDetalleUsuario(id) {
+      const usuarios = JSON.parse(localStorage.getItem('nexcap_usuarios') || '[]');
+      const u = usuarios.find(x => x.id === id);
+      if (!u) return;
+      const progreso = JSON.parse(localStorage.getItem(`nexcap_progreso_${u.id}`) || '{}');
+      const actividades = JSON.parse(localStorage.getItem('nexcap_actividades') || '[]');
+      const completados = actividades.filter(a => progreso[a.id] && progreso[a.id].completado);
+
+      document.getElementById('detalleUsuarioBody').innerHTML = `
+        <div class="text-center mb-4">
+          <div class="li-avatar mx-auto mb-2" style="width:64px;height:64px;font-size:28px;line-height:64px">${u.nombre.charAt(0).toUpperCase()}</div>
+          <h5 class="mb-0">${u.nombre}</h5>
+          <span class="badge ${u.perfil === 'supervisor' ? 'bg-warning text-dark' : 'bg-secondary'}">${u.perfil || 'guardia'}</span>
+        </div>
+        <div class="row g-2 mb-3 text-center">
+          <div class="col-4"><div class="bg-light rounded p-2"><strong>${u.rut}</strong><small class="d-block text-muted">RUT</small></div></div>
+          <div class="col-4"><div class="bg-light rounded p-2"><strong>${u.instalacion || '—'}</strong><small class="d-block text-muted">Instalación</small></div></div>
+          <div class="col-4"><div class="bg-light rounded p-2"><strong>${completados.length}/${actividades.length}</strong><small class="d-block text-muted">Completados</small></div></div>
+        </div>
+        ${completados.length > 0 ? `
+          <h6 class="mb-2">Módulos completados:</h6>
+          ${completados.map(a => `
+            <div class="list-item-row">
+              <div class="li-icon" style="background:var(--rojo-light)"><i class="fas fa-check" style="color:var(--rojo)"></i></div>
+              <div class="li-body"><strong>${a.titulo}</strong><small class="text-muted d-block">${a.categoria || ''}</small></div>
+              ${progreso[a.id].score !== undefined ? `<span class="badge bg-success">${progreso[a.id].score}%</span>` : ''}
+            </div>
+          `).join('')}
+        ` : '<p class="text-muted text-center">Sin actividades completadas aún.</p>'}`;
+
+      new bootstrap.Modal(document.getElementById('modalDetalleUsuario')).show();
+    }
+  </script>
+</body>
+</html>

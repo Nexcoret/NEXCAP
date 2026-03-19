@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXCAP — Fábrica Didáctica</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dashboard-body">
+
+  <!-- Sidebar Admin -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <span class="logo-icon"><i class="fas fa-shield-halved"></i></span>
+        <div class="logo-text">
+          <span class="logo-title">NEXCAP</span>
+          <span class="logo-sub">Administración</span>
+        </div>
+      </div>
+      <button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar admin-avatar"><i class="fas fa-user-shield"></i></div>
+      <div class="user-info">
+        <span class="user-name" id="sidebarNombre">Admin</span>
+        <span class="user-role badge-admin">Administrador</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">PANEL PRINCIPAL</div>
+      <a href="dashboard-admin.html" class="nav-item"><i class="fas fa-gauge-high"></i><span>Inicio</span></a>
+      <a href="admin-stats.html" class="nav-item"><i class="fas fa-chart-line"></i><span>Estadísticas</span></a>
+      <div class="nav-section-label">CONTENIDO</div>
+      <a href="admin-activities.html" class="nav-item active"><i class="fas fa-flask"></i><span>Fábrica Didáctica</span></a>
+      <a href="admin-content.html" class="nav-item"><i class="fas fa-file-lines"></i><span>Contenido por Sección</span></a>
+      <a href="admin-media.html" class="nav-item"><i class="fas fa-photo-film"></i><span>Videos y Podcasts</span></a>
+      <div class="nav-section-label">USUARIOS</div>
+      <a href="admin-users.html" class="nav-item"><i class="fas fa-users"></i><span>Gestión de Usuarios</span></a>
+      <div class="nav-section-label">PLATAFORMA</div>
+      <a href="dashboard-user.html" class="nav-item" target="_blank"><i class="fas fa-eye"></i><span>Vista de Usuario</span></a>
+      <a href="#" class="nav-item" onclick="cerrarSesion()"><i class="fas fa-right-from-bracket"></i><span>Cerrar Sesión</span></a>
+    </nav>
+  </aside>
+
+  <main class="main-content" id="mainContent">
+    <div class="content-header">
+      <div>
+        <h1 class="content-title"><i class="fas fa-flask me-2 text-danger"></i>Fábrica Didáctica</h1>
+        <p class="content-subtitle">Crea actividades — el sistema genera los 5 formatos automáticamente</p>
+      </div>
+      <button class="btn btn-danger" onclick="abrirModalActividad()">
+        <i class="fas fa-plus me-2"></i>Nueva Actividad
+      </button>
+    </div>
+
+    <!-- Lista de actividades -->
+    <div class="content-card">
+      <div class="card-header-custom">
+        <h6><i class="fas fa-list me-2"></i>Actividades Creadas</h6>
+        <div class="d-flex gap-2">
+          <input type="text" id="buscarActividad" class="form-control form-control-sm" placeholder="Buscar..." style="width:200px" oninput="filtrarActividades()">
+        </div>
+      </div>
+      <div id="listaActividades">
+        <div class="text-center py-5 text-muted"><i class="fas fa-spinner fa-spin fa-2x mb-3 d-block"></i>Cargando actividades...</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Actividad -->
+  <div class="modal fade" id="modalActividad" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+      <div class="modal-content nexcap-modal">
+        <div class="modal-header nexcap-modal-header">
+          <h5 class="modal-title" id="modalActividadTitulo"><i class="fas fa-flask me-2"></i>Nueva Actividad</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <input type="hidden" id="actId">
+          <div class="row g-3">
+            <div class="col-md-8">
+              <label class="form-label fw-bold">Título de la Actividad *</label>
+              <input type="text" id="actTitulo" class="form-control" placeholder="Ej: Protocolo de Control de Acceso">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-bold">Categoría</label>
+              <select id="actCategoria" class="form-select">
+                <option value="Procedimientos">Procedimientos</option>
+                <option value="Marco Legal">Marco Legal</option>
+                <option value="Seguridad">Seguridad</option>
+                <option value="Emergencias">Emergencias</option>
+                <option value="Comunicaciones">Comunicaciones</option>
+                <option value="Supervisión">Supervisión</option>
+                <option value="General">General</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold">Nivel de Dificultad</label>
+              <select id="actNivel" class="form-select">
+                <option value="Básico">Básico</option>
+                <option value="Intermedio">Intermedio</option>
+                <option value="Avanzado">Avanzado</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold">Instalación Asociada</label>
+              <select id="actInstalacion" class="form-select">
+                <option value="">Todas las instalaciones</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-bold">Descripción General</label>
+              <textarea id="actDescripcion" class="form-control" rows="2" placeholder="Breve descripción de la actividad..."></textarea>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-bold">Objetivos de Aprendizaje <small class="text-muted">(uno por línea)</small></label>
+              <textarea id="actObjetivos" class="form-control" rows="3" placeholder="Ej:&#10;Comprender los protocolos de acceso&#10;Identificar situaciones de riesgo&#10;Aplicar procedimientos de emergencia"></textarea>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-bold">Contenido Principal *</label>
+              <small class="text-muted d-block mb-1">Escribe el contenido completo. Usa ## para títulos de sección, - para listas.</small>
+              <textarea id="actContenido" class="form-control font-monospace" rows="10" placeholder="## Introducción&#10;Texto de introducción...&#10;&#10;## Conceptos Clave&#10;- Concepto 1: Definición&#10;- Concepto 2: Definición&#10;&#10;## Procedimiento&#10;Descripción del procedimiento..."></textarea>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold">Tags / Palabras Clave <small class="text-muted">(separadas por coma)</small></label>
+              <input type="text" id="actTags" class="form-control" placeholder="acceso, control, seguridad, protocolo">
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold">Link Podcast/Audio (opcional)</label>
+              <input type="url" id="actPodcastUrl" class="form-control" placeholder="https://open.spotify.com/... o URL de MP3">
+              <small class="text-muted">Si se deja vacío, se usa modo de guion simulado</small>
+            </div>
+          </div>
+
+          <!-- Previsualización de formatos -->
+          <div class="mt-4" id="previewSection" style="display:none">
+            <div class="alert alert-success">
+              <i class="fas fa-check-circle me-2"></i>
+              <strong>¡Actividad guardada!</strong> Los 5 formatos han sido generados automáticamente.
+            </div>
+            <h6 class="mb-3">Previsualizar Formatos Generados:</h6>
+            <div class="d-flex gap-2 flex-wrap" id="previewBtns"></div>
+            <div id="previewContent" class="mt-3 p-3 bg-light rounded"></div>
+          </div>
+        </div>
+        <div class="modal-footer nexcap-modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button class="btn btn-danger" onclick="guardarActividadAdmin()">
+            <i class="fas fa-flask me-2"></i>Guardar y Generar Formatos
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Preview formato -->
+  <div class="modal fade" id="modalPreviewFormato" tabindex="-1">
+    <div class="modal-dialog modal-xl modal-fullscreen-lg-down">
+      <div class="modal-content nexcap-modal">
+        <div class="modal-header nexcap-modal-header">
+          <h5 class="modal-title" id="previewFormatoTitulo">Previsualización</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0" id="previewFormatoBody" style="min-height:400px;overflow:auto"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/didactic-factory.js"></script>
+  <script src="js/formats.js"></script>
+
+  <script>
+    let todasActividades = [];
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await inicializarDatos();
+      const sesion = obtenerSesion();
+      if (!sesion || sesion.perfil !== 'administrador') {
+        window.location.href = 'index.html'; return;
+      }
+      document.getElementById('sidebarNombre').textContent = sesion.nombre || 'Administrador';
+      document.getElementById('sidebarToggle').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.toggle('collapsed');
+        document.getElementById('mainContent').classList.toggle('expanded');
+      });
+      cargarInstalacionesSelect();
+      renderActividades();
+    });
+
+    function cargarInstalacionesSelect() {
+      const instalaciones = JSON.parse(localStorage.getItem('nexcap_instalaciones') || '[]');
+      const sel = document.getElementById('actInstalacion');
+      instalaciones.forEach(i => {
+        const opt = document.createElement('option');
+        opt.value = i.nombre || i;
+        opt.textContent = i.nombre || i;
+        sel.appendChild(opt);
+      });
+    }
+
+    function renderActividades() {
+      todasActividades = JSON.parse(localStorage.getItem('nexcap_actividades') || '[]');
+      const el = document.getElementById('listaActividades');
+      if (todasActividades.length === 0) {
+        el.innerHTML = `
+          <div class="text-center py-5">
+            <i class="fas fa-flask fa-3x text-muted mb-3 d-block"></i>
+            <p class="text-muted">No hay actividades creadas aún.</p>
+            <button class="btn btn-danger mt-2" onclick="abrirModalActividad()">
+              <i class="fas fa-plus me-2"></i>Crear primera actividad
+            </button>
+          </div>`;
+        return;
+      }
+      mostrarActividades(todasActividades);
+    }
+
+    function mostrarActividades(lista) {
+      const el = document.getElementById('listaActividades');
+      el.innerHTML = `
+        <div class="table-responsive">
+          <table class="table nexcap-table">
+            <thead>
+              <tr>
+                <th>Actividad</th>
+                <th>Categoría</th>
+                <th>Nivel</th>
+                <th>Instalación</th>
+                <th>Formatos</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${lista.map(a => `
+                <tr>
+                  <td>
+                    <strong>${a.titulo}</strong>
+                    <small class="text-muted d-block">${(a.tags || []).slice(0,3).join(', ')}</small>
+                  </td>
+                  <td><span class="badge bg-secondary">${a.categoria || 'General'}</span></td>
+                  <td><span class="badge ${a.nivel === 'Avanzado' ? 'bg-danger' : a.nivel === 'Intermedio' ? 'bg-warning text-dark' : 'bg-success'}">${a.nivel || 'Básico'}</span></td>
+                  <td>${a.instalacion || '<span class="text-muted">Todas</span>'}</td>
+                  <td>
+                    <div class="formato-badges">
+                      ${['flashcards','leccion','infografia','evaluacion','podcast'].map(f =>
+                        `<span class="formato-dot ${a.formatos && a.formatos[f] ? 'activo' : 'inactivo'}" title="${f}"></span>`
+                      ).join('')}
+                    </div>
+                  </td>
+                  <td>
+                    <div class="d-flex gap-1">
+                      <button class="btn btn-sm btn-outline-primary" onclick="previsualizarActividad('${a.id}')" title="Previsualizar">
+                        <i class="fas fa-eye"></i>
+                      </button>
+                      <button class="btn btn-sm btn-outline-warning" onclick="editarActividad('${a.id}')" title="Editar">
+                        <i class="fas fa-pen"></i>
+                      </button>
+                      <button class="btn btn-sm btn-outline-danger" onclick="eliminarActividad('${a.id}')" title="Eliminar">
+                        <i class="fas fa-trash"></i>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>`;
+    }
+
+    function filtrarActividades() {
+      const q = document.getElementById('buscarActividad').value.toLowerCase();
+      const filtradas = todasActividades.filter(a =>
+        (a.titulo || '').toLowerCase().includes(q) ||
+        (a.categoria || '').toLowerCase().includes(q) ||
+        (a.tags || []).join(' ').toLowerCase().includes(q)
+      );
+      mostrarActividades(filtradas);
+    }
+
+    function abrirModalActividad() {
+      document.getElementById('actId').value = '';
+      document.getElementById('actTitulo').value = '';
+      document.getElementById('actDescripcion').value = '';
+      document.getElementById('actObjetivos').value = '';
+      document.getElementById('actContenido').value = '';
+      document.getElementById('actTags').value = '';
+      document.getElementById('actPodcastUrl').value = '';
+      document.getElementById('actCategoria').value = 'General';
+      document.getElementById('actNivel').value = 'Básico';
+      document.getElementById('actInstalacion').value = '';
+      document.getElementById('previewSection').style.display = 'none';
+      document.getElementById('modalActividadTitulo').innerHTML = '<i class="fas fa-flask me-2"></i>Nueva Actividad';
+      new bootstrap.Modal(document.getElementById('modalActividad')).show();
+    }
+
+    function editarActividad(id) {
+      const actividades = JSON.parse(localStorage.getItem('nexcap_actividades') || '[]');
+      const a = actividades.find(x => x.id === id);
+      if (!a) return;
+      document.getElementById('actId').value = a.id;
+      document.getElementById('actTitulo').value = a.titulo || '';
+      document.getElementById('actDescripcion').value = a.descripcion || '';
+      document.getElementById('actObjetivos').value = (a.objetivos || []).join('\n');
+      document.getElementById('actContenido').value = a.contenidoBase || '';
+      document.getElementById('actTags').value = (a.tags || []).join(', ');
+      document.getElementById('actPodcastUrl').value = a.podcastUrl || '';
+      document.getElementById('actCategoria').value = a.categoria || 'General';
+      document.getElementById('actNivel').value = a.nivel || 'Básico';
+      document.getElementById('actInstalacion').value = a.instalacion || '';
+      document.getElementById('previewSection').style.display = 'none';
+      document.getElementById('modalActividadTitulo').innerHTML = '<i class="fas fa-pen me-2"></i>Editar Actividad';
+      new bootstrap.Modal(document.getElementById('modalActividad')).show();
+    }
+
+    function guardarActividadAdmin() {
+      const titulo = document.getElementById('actTitulo').value.trim();
+      const contenido = document.getElementById('actContenido').value.trim();
+      if (!titulo || !contenido) {
+        mostrarToast('El título y el contenido son obligatorios.', 'error');
+        return;
+      }
+
+      const actividadBase = {
+        id: document.getElementById('actId').value || generarId(),
+        titulo,
+        descripcion: document.getElementById('actDescripcion').value.trim(),
+        categoria: document.getElementById('actCategoria').value,
+        nivel: document.getElementById('actNivel').value,
+        instalacion: document.getElementById('actInstalacion').value,
+        objetivos: document.getElementById('actObjetivos').value.split('\n').map(s => s.trim()).filter(Boolean),
+        contenidoBase: contenido,
+        tags: document.getElementById('actTags').value.split(',').map(s => s.trim()).filter(Boolean),
+        podcastUrl: document.getElementById('actPodcastUrl').value.trim(),
+        fechaCreacion: new Date().toISOString()
+      };
+
+      // Generar los 5 formatos automáticamente
+      actividadBase.formatos = FabricaDidactica.generarTodos(actividadBase);
+
+      // Guardar en localStorage
+      const actividades = JSON.parse(localStorage.getItem('nexcap_actividades') || '[]');
+      const idx = actividades.findIndex(x => x.id === actividadBase.id);
+      if (idx >= 0) {
+        actividades[idx] = actividadBase;
+      } else {
+        actividades.push(actividadBase);
+      }
+      localStorage.setItem('nexcap_actividades', JSON.stringify(actividades));
+
+      // Mostrar sección de previsualización
+      document.getElementById('previewSection').style.display = 'block';
+      const btns = document.getElementById('previewBtns');
+      const formatos = [
+        { id: 'flashcards', label: 'Flashcards', icon: 'fa-clone' },
+        { id: 'leccion', label: 'Lección', icon: 'fa-book-open' },
+        { id: 'infografia', label: 'Infografía', icon: 'fa-diagram-project' },
+        { id: 'evaluacion', label: 'Evaluación', icon: 'fa-circle-question' },
+        { id: 'podcast', label: 'Podcast', icon: 'fa-headphones' }
+      ];
+      btns.innerHTML = formatos.map(f => `
+        <button class="btn btn-outline-danger btn-sm" onclick="mostrarPreviewFormato('${actividadBase.id}', '${f.id}')">
+          <i class="fas ${f.icon} me-1"></i>${f.label}
+        </button>
+      `).join('');
+
+      renderActividades();
+      mostrarToast('¡Actividad guardada y formatos generados exitosamente!', 'success');
+    }
+
+    function eliminarActividad(id) {
+      if (!confirm('¿Eliminar esta actividad y todos sus formatos? Esta acción no se puede deshacer.')) return;
+      let actividades = JSON.parse(localStorage.getItem('nexcap_actividades') || '[]');
+      actividades = actividades.filter(x => x.id !== id);
+      localStorage.setItem('nexcap_actividades', JSON.stringify(actividades));
+      renderActividades();
+      mostrarToast('Actividad eliminada.', 'info');
+    }
+
+    function previsualizarActividad(id) {
+      const actividades = JSON.parse(localStorage.getItem('nexcap_actividades') || '[]');
+      const a = actividades.find(x => x.id === id);
+      if (!a) return;
+
+      const formatos = [
+        { id: 'flashcards', label: 'Flashcards', icon: 'fa-clone' },
+        { id: 'leccion', label: 'Lección', icon: 'fa-book-open' },
+        { id: 'infografia', label: 'Infografía', icon: 'fa-diagram-project' },
+        { id: 'evaluacion', label: 'Evaluación', icon: 'fa-circle-question' },
+        { id: 'podcast', label: 'Podcast', icon: 'fa-headphones' }
+      ];
+
+      const body = document.getElementById('previewFormatoBody');
+      document.getElementById('previewFormatoTitulo').textContent = a.titulo;
+      body.innerHTML = `
+        <div class="p-3 bg-dark">
+          <div class="d-flex gap-2 flex-wrap">
+            ${formatos.map(f => `
+              <button class="btn btn-sm btn-outline-light" onclick="mostrarPreviewFormato('${a.id}','${f.id}')">
+                <i class="fas ${f.icon} me-1"></i>${f.label}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+        <div class="p-3" id="previewFormatoInner">
+          <p class="text-muted text-center py-3">Selecciona un formato para previsualizar.</p>
+        </div>`;
+      new bootstrap.Modal(document.getElementById('modalPreviewFormato')).show();
+    }
+
+    function mostrarPreviewFormato(actId, formatoId) {
+      const actividades = JSON.parse(localStorage.getItem('nexcap_actividades') || '[]');
+      const a = actividades.find(x => x.id === actId);
+      if (!a || !a.formatos) return;
+
+      const target = document.getElementById('previewFormatoInner') || document.getElementById('previewContent');
+      if (!target) return;
+
+      const formatoData = a.formatos[formatoId];
+      if (!formatoData) {
+        target.innerHTML = '<p class="text-muted text-center py-3">Formato no disponible.</p>';
+        return;
+      }
+
+      target.innerHTML = '<div class="text-center py-3"><i class="fas fa-spinner fa-spin"></i> Cargando formato...</div>';
+      setTimeout(() => {
+        try {
+          switch(formatoId) {
+            case 'flashcards': target.innerHTML = Formatos.renderFlashcards(formatoData, a.id); break;
+            case 'leccion': target.innerHTML = Formatos.renderLeccion(formatoData, a.id); break;
+            case 'infografia': target.innerHTML = Formatos.renderInfografia(formatoData, a.id); break;
+            case 'evaluacion': target.innerHTML = Formatos.renderEvaluacion(formatoData, a.id); break;
+            case 'podcast': target.innerHTML = Formatos.renderPodcast(formatoData, a.id); break;
+            default: target.innerHTML = '<p>Formato desconocido.</p>';
+          }
+        } catch(e) {
+          target.innerHTML = `<div class="alert alert-warning">Error al renderizar: ${e.message}</div>`;
+        }
+      }, 100);
+    }
+  </script>
+</body>
+</html>

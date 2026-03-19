@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXCAP — Videos y Podcasts</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dashboard-body">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <span class="logo-icon"><i class="fas fa-shield-halved"></i></span>
+        <div class="logo-text"><span class="logo-title">NEXCAP</span><span class="logo-sub">Administración</span></div>
+      </div>
+      <button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar admin-avatar"><i class="fas fa-user-shield"></i></div>
+      <div class="user-info">
+        <span class="user-name" id="sidebarNombre">Admin</span>
+        <span class="user-role badge-admin">Administrador</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">PANEL PRINCIPAL</div>
+      <a href="dashboard-admin.html" class="nav-item"><i class="fas fa-gauge-high"></i><span>Inicio</span></a>
+      <a href="admin-stats.html" class="nav-item"><i class="fas fa-chart-line"></i><span>Estadísticas</span></a>
+      <div class="nav-section-label">CONTENIDO</div>
+      <a href="admin-activities.html" class="nav-item"><i class="fas fa-flask"></i><span>Fábrica Didáctica</span></a>
+      <a href="admin-content.html" class="nav-item"><i class="fas fa-file-lines"></i><span>Contenido por Sección</span></a>
+      <a href="admin-media.html" class="nav-item active"><i class="fas fa-photo-film"></i><span>Videos y Podcasts</span></a>
+      <div class="nav-section-label">USUARIOS</div>
+      <a href="admin-users.html" class="nav-item"><i class="fas fa-users"></i><span>Gestión de Usuarios</span></a>
+      <div class="nav-section-label">PLATAFORMA</div>
+      <a href="dashboard-user.html" class="nav-item" target="_blank"><i class="fas fa-eye"></i><span>Vista de Usuario</span></a>
+      <a href="#" class="nav-item" onclick="cerrarSesion()"><i class="fas fa-right-from-bracket"></i><span>Cerrar Sesión</span></a>
+    </nav>
+  </aside>
+
+  <main class="main-content" id="mainContent">
+    <div class="content-header">
+      <div>
+        <h1 class="content-title"><i class="fas fa-photo-film me-2" style="color:#2e7d32"></i>Videos y Podcasts</h1>
+        <p class="content-subtitle">Carga multimedia por link — YouTube, Spotify, SoundCloud, MP3 y más</p>
+      </div>
+      <button class="btn btn-danger" onclick="abrirModalMedia()">
+        <i class="fas fa-plus me-2"></i>Agregar Multimedia
+      </button>
+    </div>
+
+    <!-- Guía de plataformas soportadas -->
+    <div class="alert alert-dark mb-4 d-flex align-items-center gap-3 flex-wrap">
+      <span class="fw-bold text-warning"><i class="fas fa-info-circle me-1"></i>Plataformas soportadas:</span>
+      <span class="badge bg-danger"><i class="fab fa-youtube me-1"></i>YouTube</span>
+      <span class="badge" style="background:#1877f2"><i class="fab fa-vimeo me-1"></i>Vimeo</span>
+      <span class="badge" style="background:#1DB954"><i class="fab fa-spotify me-1"></i>Spotify</span>
+      <span class="badge" style="background:#f26f23"><i class="fab fa-soundcloud me-1"></i>SoundCloud</span>
+      <span class="badge bg-secondary"><i class="fas fa-file-audio me-1"></i>URL MP3</span>
+      <span class="badge bg-secondary"><i class="fas fa-file-video me-1"></i>URL MP4</span>
+    </div>
+
+    <!-- Grid de media -->
+    <div class="row g-3" id="mediaGrid">
+      <div class="col-12 text-center py-5 text-muted"><i class="fas fa-spinner fa-spin fa-2x mb-3 d-block"></i>Cargando...</div>
+    </div>
+  </main>
+
+  <!-- Modal Media -->
+  <div class="modal fade" id="modalMedia" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content nexcap-modal">
+        <div class="modal-header nexcap-modal-header">
+          <h5 class="modal-title" id="modalMediaTitulo"><i class="fas fa-plus me-2"></i>Agregar Multimedia</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <input type="hidden" id="mediaId">
+          <div class="row g-3">
+            <div class="col-md-8">
+              <label class="form-label fw-bold">Título *</label>
+              <input type="text" id="mediaTitulo" class="form-control" placeholder="Ej: Protocolo de seguridad — Taller práctico">
+            </div>
+            <div class="col-md-4">
+              <label class="form-label fw-bold">Categoría</label>
+              <select id="mediaCategoria" class="form-select">
+                <option value="Capacitación">Capacitación</option>
+                <option value="Marco Legal">Marco Legal</option>
+                <option value="Procedimientos">Procedimientos</option>
+                <option value="Emergencias">Emergencias</option>
+                <option value="Supervisión">Supervisión</option>
+                <option value="General">General</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-bold">URL del contenido *</label>
+              <div class="input-group">
+                <input type="url" id="mediaUrl" class="form-control" placeholder="https://www.youtube.com/watch?v=... o link Spotify, SoundCloud, MP3..." oninput="detectarTipoMedia()">
+                <button class="btn btn-outline-secondary" type="button" onclick="detectarTipoMedia()">
+                  <i class="fas fa-search"></i> Detectar
+                </button>
+              </div>
+              <small class="text-muted">Pega el link completo. El sistema detecta automáticamente el tipo y plataforma.</small>
+            </div>
+            <div class="col-12" id="deteccionMedia" style="display:none">
+              <div class="alert alert-success py-2" id="deteccionResultado"></div>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-bold">Descripción</label>
+              <textarea id="mediaDescripcion" class="form-control" rows="2" placeholder="Breve descripción del contenido..."></textarea>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold">Instalación (opcional)</label>
+              <select id="mediaInstalacion" class="form-select">
+                <option value="">Todas las instalaciones</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold">Duración estimada</label>
+              <input type="text" id="mediaDuracion" class="form-control" placeholder="Ej: 12 min, 1 hora">
+            </div>
+          </div>
+
+          <!-- Preview del embed -->
+          <div class="mt-4" id="embedPreview" style="display:none">
+            <h6 class="mb-2">Vista previa:</h6>
+            <div id="embedPreviewContent" class="rounded overflow-hidden" style="background:#000"></div>
+          </div>
+        </div>
+        <div class="modal-footer nexcap-modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button class="btn btn-success" onclick="previewEmbedAdmin()">
+            <i class="fas fa-eye me-1"></i>Vista previa
+          </button>
+          <button class="btn btn-danger" onclick="guardarMedia()">
+            <i class="fas fa-save me-2"></i>Guardar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Reproductor -->
+  <div class="modal fade" id="modalReproductor" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content nexcap-modal">
+        <div class="modal-header nexcap-modal-header">
+          <h5 class="modal-title" id="reproductorTitulo">Reproducir</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-0" id="reproductorBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+  <script src="js/auth.js"></script>
+
+  <script>
+    // Detección de tipo/plataforma de media
+    function detectarPlataformaUrl(url) {
+      if (!url) return { tipo: 'desconocido', plataforma: 'URL' };
+      const u = url.toLowerCase();
+      if (u.includes('youtube.com') || u.includes('youtu.be')) return { tipo: 'video', plataforma: 'YouTube' };
+      if (u.includes('vimeo.com')) return { tipo: 'video', plataforma: 'Vimeo' };
+      if (u.includes('spotify.com')) return { tipo: 'audio', plataforma: 'Spotify' };
+      if (u.includes('soundcloud.com')) return { tipo: 'audio', plataforma: 'SoundCloud' };
+      if (u.match(/\.mp3(\?|$)/)) return { tipo: 'audio', plataforma: 'MP3 directo' };
+      if (u.match(/\.mp4(\?|$)/)) return { tipo: 'video', plataforma: 'MP4 directo' };
+      if (u.match(/\.ogg|\.wav|\.aac/)) return { tipo: 'audio', plataforma: 'Audio directo' };
+      return { tipo: 'desconocido', plataforma: 'Otro' };
+    }
+
+    function generarEmbedUrl(url) {
+      if (!url) return '';
+      const u = url.trim();
+      // YouTube
+      const ytMatch = u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (ytMatch) return `https://www.youtube.com/embed/${ytMatch[1]}`;
+      // Vimeo
+      const vimeoMatch = u.match(/vimeo\.com\/(\d+)/);
+      if (vimeoMatch) return `https://player.vimeo.com/video/${vimeoMatch[1]}`;
+      // Spotify
+      if (u.includes('spotify.com')) {
+        return u.replace('https://open.spotify.com/', 'https://open.spotify.com/embed/');
+      }
+      return u; // URL directa
+    }
+
+    function generarEmbedHTML(url) {
+      if (!url) return '';
+      const det = detectarPlataformaUrl(url);
+      if (det.plataforma === 'MP3 directo' || det.plataforma === 'Audio directo') {
+        return `<audio controls style="width:100%;padding:12px" src="${url}"></audio>`;
+      }
+      if (det.plataforma === 'MP4 directo') {
+        return `<video controls style="width:100%;max-height:400px" src="${url}"></video>`;
+      }
+      if (det.plataforma === 'SoundCloud') {
+        return `<iframe width="100%" height="166" scrolling="no" frameborder="no" allow="autoplay"
+          src="https://w.soundcloud.com/player/?url=${encodeURIComponent(url)}&color=%23CC0000&auto_play=false&hide_related=true&show_comments=false"></iframe>`;
+      }
+      const embedUrl = generarEmbedUrl(url);
+      const height = det.tipo === 'video' ? '400' : (det.plataforma === 'Spotify' ? '152' : '200');
+      return `<iframe width="100%" height="${height}" src="${embedUrl}" frameborder="0" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
+    }
+
+    function iconoPlataforma(plataforma) {
+      const iconos = {
+        'YouTube': '<i class="fab fa-youtube text-danger"></i>',
+        'Vimeo': '<i class="fab fa-vimeo" style="color:#1877f2"></i>',
+        'Spotify': '<i class="fab fa-spotify" style="color:#1DB954"></i>',
+        'SoundCloud': '<i class="fab fa-soundcloud" style="color:#f26f23"></i>',
+        'MP3 directo': '<i class="fas fa-file-audio text-secondary"></i>',
+        'MP4 directo': '<i class="fas fa-file-video text-secondary"></i>',
+        'Audio directo': '<i class="fas fa-music text-secondary"></i>'
+      };
+      return iconos[plataforma] || '<i class="fas fa-link text-muted"></i>';
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await inicializarDatos();
+      const sesion = obtenerSesion();
+      if (!sesion || sesion.perfil !== 'administrador') { window.location.href = 'index.html'; return; }
+      document.getElementById('sidebarNombre').textContent = sesion.nombre || 'Administrador';
+      document.getElementById('sidebarToggle').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.toggle('collapsed');
+        document.getElementById('mainContent').classList.toggle('expanded');
+      });
+      cargarInstalacionesSelect();
+      renderMediaGrid();
+    });
+
+    function cargarInstalacionesSelect() {
+      const instalaciones = JSON.parse(localStorage.getItem('nexcap_instalaciones') || '[]');
+      const sel = document.getElementById('mediaInstalacion');
+      instalaciones.forEach(i => {
+        const opt = document.createElement('option');
+        opt.value = i.nombre || i;
+        opt.textContent = i.nombre || i;
+        sel.appendChild(opt);
+      });
+    }
+
+    function renderMediaGrid() {
+      const media = JSON.parse(localStorage.getItem('nexcap_media') || '[]');
+      const grid = document.getElementById('mediaGrid');
+      if (media.length === 0) {
+        grid.innerHTML = `<div class="col-12 text-center py-5">
+          <i class="fas fa-photo-film fa-3x text-muted mb-3 d-block"></i>
+          <p class="text-muted">No hay contenido multimedia aún.</p>
+          <button class="btn btn-danger" onclick="abrirModalMedia()"><i class="fas fa-plus me-2"></i>Agregar primero</button>
+        </div>`;
+        return;
+      }
+      grid.innerHTML = media.map(m => {
+        const det = detectarPlataformaUrl(m.url);
+        return `
+          <div class="col-sm-6 col-xl-4">
+            <div class="content-card h-100 media-admin-card animate-fadein">
+              <div class="media-card-header">
+                <span class="media-plataforma">${iconoPlataforma(det.plataforma)} ${det.plataforma}</span>
+                <span class="badge ${det.tipo === 'video' ? 'bg-danger' : 'bg-success'}">${det.tipo}</span>
+              </div>
+              <h6 class="media-card-title">${m.titulo}</h6>
+              <p class="media-card-desc text-muted small">${m.descripcion || ''}</p>
+              <div class="d-flex align-items-center gap-2 flex-wrap mb-2">
+                ${m.categoria ? `<span class="badge bg-secondary">${m.categoria}</span>` : ''}
+                ${m.duracion ? `<small class="text-muted"><i class="fas fa-clock me-1"></i>${m.duracion}</small>` : ''}
+              </div>
+              <div class="media-card-url text-muted small text-truncate mb-3">${m.url}</div>
+              <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-outline-success flex-fill" onclick="reproducirMediaAdmin('${m.id}')">
+                  <i class="fas fa-play me-1"></i>Reproducir
+                </button>
+                <button class="btn btn-sm btn-outline-warning" onclick="editarMedia('${m.id}')"><i class="fas fa-pen"></i></button>
+                <button class="btn btn-sm btn-outline-danger" onclick="eliminarMedia('${m.id}')"><i class="fas fa-trash"></i></button>
+              </div>
+            </div>
+          </div>`;
+      }).join('');
+    }
+
+    function detectarTipoMedia() {
+      const url = document.getElementById('mediaUrl').value;
+      const det = detectarPlataformaUrl(url);
+      const div = document.getElementById('deteccionMedia');
+      const res = document.getElementById('deteccionResultado');
+      if (url && det.plataforma !== 'Otro' && det.plataforma !== 'URL') {
+        res.innerHTML = `${iconoPlataforma(det.plataforma)} <strong>${det.plataforma}</strong> detectado — Tipo: <strong>${det.tipo}</strong>`;
+        div.style.display = 'block';
+      } else if (url) {
+        res.className = 'alert alert-warning py-2';
+        res.innerHTML = `<i class="fas fa-question-circle me-1"></i>Plataforma no reconocida. Se intentará reproducir como URL directa.`;
+        div.style.display = 'block';
+      } else {
+        div.style.display = 'none';
+      }
+    }
+
+    function previewEmbedAdmin() {
+      const url = document.getElementById('mediaUrl').value;
+      if (!url) { mostrarToast('Ingresa una URL primero.', 'error'); return; }
+      const embedDiv = document.getElementById('embedPreview');
+      const embedContent = document.getElementById('embedPreviewContent');
+      embedContent.innerHTML = generarEmbedHTML(url);
+      embedDiv.style.display = 'block';
+    }
+
+    function abrirModalMedia() {
+      document.getElementById('mediaId').value = '';
+      document.getElementById('mediaTitulo').value = '';
+      document.getElementById('mediaUrl').value = '';
+      document.getElementById('mediaDescripcion').value = '';
+      document.getElementById('mediaDuracion').value = '';
+      document.getElementById('mediaCategoria').value = 'General';
+      document.getElementById('mediaInstalacion').value = '';
+      document.getElementById('deteccionMedia').style.display = 'none';
+      document.getElementById('embedPreview').style.display = 'none';
+      document.getElementById('modalMediaTitulo').innerHTML = '<i class="fas fa-plus me-2"></i>Agregar Multimedia';
+      new bootstrap.Modal(document.getElementById('modalMedia')).show();
+    }
+
+    function editarMedia(id) {
+      const media = JSON.parse(localStorage.getItem('nexcap_media') || '[]');
+      const m = media.find(x => x.id === id);
+      if (!m) return;
+      document.getElementById('mediaId').value = m.id;
+      document.getElementById('mediaTitulo').value = m.titulo || '';
+      document.getElementById('mediaUrl').value = m.url || '';
+      document.getElementById('mediaDescripcion').value = m.descripcion || '';
+      document.getElementById('mediaDuracion').value = m.duracion || '';
+      document.getElementById('mediaCategoria').value = m.categoria || 'General';
+      document.getElementById('mediaInstalacion').value = m.instalacion || '';
+      document.getElementById('deteccionMedia').style.display = 'none';
+      document.getElementById('embedPreview').style.display = 'none';
+      document.getElementById('modalMediaTitulo').innerHTML = '<i class="fas fa-pen me-2"></i>Editar Multimedia';
+      detectarTipoMedia();
+      new bootstrap.Modal(document.getElementById('modalMedia')).show();
+    }
+
+    function guardarMedia() {
+      const titulo = document.getElementById('mediaTitulo').value.trim();
+      const url = document.getElementById('mediaUrl').value.trim();
+      if (!titulo || !url) { mostrarToast('Título y URL son obligatorios.', 'error'); return; }
+
+      const det = detectarPlataformaUrl(url);
+      const item = {
+        id: document.getElementById('mediaId').value || generarId(),
+        titulo,
+        url,
+        descripcion: document.getElementById('mediaDescripcion').value.trim(),
+        duracion: document.getElementById('mediaDuracion').value.trim(),
+        categoria: document.getElementById('mediaCategoria').value,
+        instalacion: document.getElementById('mediaInstalacion').value,
+        tipo: det.tipo,
+        plataforma: det.plataforma,
+        fechaAgregado: new Date().toISOString()
+      };
+
+      const media = JSON.parse(localStorage.getItem('nexcap_media') || '[]');
+      const idx = media.findIndex(x => x.id === item.id);
+      if (idx >= 0) media[idx] = item; else media.push(item);
+      localStorage.setItem('nexcap_media', JSON.stringify(media));
+
+      bootstrap.Modal.getInstance(document.getElementById('modalMedia')).hide();
+      renderMediaGrid();
+      mostrarToast('Multimedia guardada correctamente.', 'success');
+    }
+
+    function eliminarMedia(id) {
+      if (!confirm('¿Eliminar este contenido multimedia?')) return;
+      let media = JSON.parse(localStorage.getItem('nexcap_media') || '[]');
+      media = media.filter(x => x.id !== id);
+      localStorage.setItem('nexcap_media', JSON.stringify(media));
+      renderMediaGrid();
+      mostrarToast('Multimedia eliminada.', 'info');
+    }
+
+    function reproducirMediaAdmin(id) {
+      const media = JSON.parse(localStorage.getItem('nexcap_media') || '[]');
+      const m = media.find(x => x.id === id);
+      if (!m) return;
+      document.getElementById('reproductorTitulo').textContent = m.titulo;
+      document.getElementById('reproductorBody').innerHTML = `<div style="padding:0">${generarEmbedHTML(m.url)}</div>`;
+      new bootstrap.Modal(document.getElementById('modalReproductor')).show();
+    }
+  </script>
+</body>
+</html>

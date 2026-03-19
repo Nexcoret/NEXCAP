@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXCAP — Contenido por Sección</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dashboard-body">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">
+        <span class="logo-icon"><i class="fas fa-shield-halved"></i></span>
+        <div class="logo-text"><span class="logo-title">NEXCAP</span><span class="logo-sub">Administración</span></div>
+      </div>
+      <button class="sidebar-toggle" id="sidebarToggle"><i class="fas fa-bars"></i></button>
+    </div>
+    <div class="sidebar-user">
+      <div class="user-avatar admin-avatar"><i class="fas fa-user-shield"></i></div>
+      <div class="user-info">
+        <span class="user-name" id="sidebarNombre">Admin</span>
+        <span class="user-role badge-admin">Administrador</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section-label">PANEL PRINCIPAL</div>
+      <a href="dashboard-admin.html" class="nav-item"><i class="fas fa-gauge-high"></i><span>Inicio</span></a>
+      <a href="admin-stats.html" class="nav-item"><i class="fas fa-chart-line"></i><span>Estadísticas</span></a>
+      <div class="nav-section-label">CONTENIDO</div>
+      <a href="admin-activities.html" class="nav-item"><i class="fas fa-flask"></i><span>Fábrica Didáctica</span></a>
+      <a href="admin-content.html" class="nav-item active"><i class="fas fa-file-lines"></i><span>Contenido por Sección</span></a>
+      <a href="admin-media.html" class="nav-item"><i class="fas fa-photo-film"></i><span>Videos y Podcasts</span></a>
+      <div class="nav-section-label">USUARIOS</div>
+      <a href="admin-users.html" class="nav-item"><i class="fas fa-users"></i><span>Gestión de Usuarios</span></a>
+      <div class="nav-section-label">PLATAFORMA</div>
+      <a href="dashboard-user.html" class="nav-item" target="_blank"><i class="fas fa-eye"></i><span>Vista de Usuario</span></a>
+      <a href="#" class="nav-item" onclick="cerrarSesion()"><i class="fas fa-right-from-bracket"></i><span>Cerrar Sesión</span></a>
+    </nav>
+  </aside>
+
+  <main class="main-content" id="mainContent">
+    <div class="content-header">
+      <div>
+        <h1 class="content-title"><i class="fas fa-file-lines me-2" style="color:#1565c0"></i>Contenido por Sección</h1>
+        <p class="content-subtitle">Administra el contenido visible para los usuarios en cada sección</p>
+      </div>
+    </div>
+
+    <!-- Tabs de secciones -->
+    <div class="content-card mb-4">
+      <ul class="nav nav-tabs nexcap-tabs" id="seccionTabs">
+        <li class="nav-item">
+          <button class="nav-link active" data-seccion="materiales" onclick="cambiarSeccion('materiales', this)">
+            <i class="fas fa-folder-open me-1"></i>Material de Apoyo
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" data-seccion="marcoLegal" onclick="cambiarSeccion('marcoLegal', this)">
+            <i class="fas fa-scale-balanced me-1"></i>Marco Legal
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" data-seccion="glosario" onclick="cambiarSeccion('glosario', this)">
+            <i class="fas fa-book me-1"></i>Glosario
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" data-seccion="recursos" onclick="cambiarSeccion('recursos', this)">
+            <i class="fas fa-download me-1"></i>Recursos
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <div class="content-card">
+      <div class="card-header-custom">
+        <h6 id="seccionTituloActual"><i class="fas fa-folder-open me-2"></i>Material de Apoyo</h6>
+        <button class="btn btn-danger btn-sm" onclick="abrirModalContenido()">
+          <i class="fas fa-plus me-1"></i>Agregar
+        </button>
+      </div>
+      <div id="listaContenido">
+        <div class="text-center py-4 text-muted"><i class="fas fa-spinner fa-spin"></i></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Contenido -->
+  <div class="modal fade" id="modalContenido" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content nexcap-modal">
+        <div class="modal-header nexcap-modal-header">
+          <h5 class="modal-title" id="modalContenidoTitulo"><i class="fas fa-plus me-2"></i>Nuevo Ítem</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <input type="hidden" id="itemId">
+          <div class="row g-3" id="formContenidoDinamico"></div>
+        </div>
+        <div class="modal-footer nexcap-modal-footer">
+          <button class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button class="btn btn-danger" onclick="guardarItemContenido()">
+            <i class="fas fa-save me-2"></i>Guardar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+  <script src="js/auth.js"></script>
+
+  <script>
+    let seccionActual = 'materiales';
+
+    const CONFIG_SECCIONES = {
+      materiales: {
+        titulo: 'Material de Apoyo',
+        icon: 'fa-folder-open',
+        llave: 'nexcap_materiales',
+        campos: [
+          { id: 'titulo', label: 'Título *', tipo: 'text', col: 12 },
+          { id: 'tipo', label: 'Tipo de documento', tipo: 'select', col: 6, opciones: ['Procedimiento','Manual','Protocolo','Guía','Reglamento'] },
+          { id: 'categoria', label: 'Categoría', tipo: 'text', col: 6, placeholder: 'Ej: Acceso y control' },
+          { id: 'contenido', label: 'Contenido (texto o HTML)', tipo: 'textarea', col: 12, rows: 6 },
+          { id: 'url', label: 'URL / Link de descarga (opcional)', tipo: 'url', col: 12 }
+        ]
+      },
+      marcoLegal: {
+        titulo: 'Marco Legal',
+        icon: 'fa-scale-balanced',
+        llave: 'nexcap_marco_legal',
+        campos: [
+          { id: 'titulo', label: 'Título *', tipo: 'text', col: 12 },
+          { id: 'norma', label: 'Norma / Ley', tipo: 'text', col: 6, placeholder: 'Ej: Ley N° 21.659' },
+          { id: 'fecha', label: 'Fecha de publicación', tipo: 'date', col: 6 },
+          { id: 'contenido', label: 'Contenido / Resumen', tipo: 'textarea', col: 12, rows: 6 },
+          { id: 'articulos', label: 'Artículos clave (uno por línea)', tipo: 'textarea', col: 12, rows: 4 }
+        ]
+      },
+      glosario: {
+        titulo: 'Glosario de Conceptos',
+        icon: 'fa-book',
+        llave: 'nexcap_glosario',
+        campos: [
+          { id: 'termino', label: 'Término *', tipo: 'text', col: 6 },
+          { id: 'categoria', label: 'Categoría', tipo: 'text', col: 6, placeholder: 'Ej: Legal, Operativo' },
+          { id: 'definicion', label: 'Definición *', tipo: 'textarea', col: 12, rows: 4 },
+          { id: 'ejemplo', label: 'Ejemplo de uso', tipo: 'textarea', col: 12, rows: 2 }
+        ]
+      },
+      recursos: {
+        titulo: 'Recursos Descargables',
+        icon: 'fa-download',
+        llave: 'nexcap_recursos',
+        campos: [
+          { id: 'nombre', label: 'Nombre del recurso *', tipo: 'text', col: 8 },
+          { id: 'tipo', label: 'Tipo', tipo: 'select', col: 4, opciones: ['PDF','Word','Excel','Imagen','Otro'] },
+          { id: 'descripcion', label: 'Descripción breve', tipo: 'textarea', col: 12, rows: 2 },
+          { id: 'url', label: 'URL / Link de descarga *', tipo: 'url', col: 12 }
+        ]
+      }
+    };
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      await inicializarDatos();
+      const sesion = obtenerSesion();
+      if (!sesion || sesion.perfil !== 'administrador') { window.location.href = 'index.html'; return; }
+      document.getElementById('sidebarNombre').textContent = sesion.nombre || 'Administrador';
+      document.getElementById('sidebarToggle').addEventListener('click', () => {
+        document.getElementById('sidebar').classList.toggle('collapsed');
+        document.getElementById('mainContent').classList.toggle('expanded');
+      });
+      renderListaContenido();
+    });
+
+    function cambiarSeccion(sec, btn) {
+      seccionActual = sec;
+      document.querySelectorAll('.nexcap-tabs .nav-link').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cfg = CONFIG_SECCIONES[sec];
+      document.getElementById('seccionTituloActual').innerHTML = `<i class="fas ${cfg.icon} me-2"></i>${cfg.titulo}`;
+      renderListaContenido();
+    }
+
+    function renderListaContenido() {
+      const cfg = CONFIG_SECCIONES[seccionActual];
+      const items = JSON.parse(localStorage.getItem(cfg.llave) || '[]');
+      const el = document.getElementById('listaContenido');
+
+      if (items.length === 0) {
+        el.innerHTML = `<div class="text-center py-5">
+          <i class="fas ${cfg.icon} fa-3x text-muted mb-3 d-block"></i>
+          <p class="text-muted">No hay ítems en ${cfg.titulo} aún.</p>
+          <button class="btn btn-danger" onclick="abrirModalContenido()"><i class="fas fa-plus me-2"></i>Agregar primero</button>
+        </div>`;
+        return;
+      }
+
+      el.innerHTML = `<div class="table-responsive"><table class="table nexcap-table"><thead><tr>
+        <th>Título / Término</th><th>Tipo / Categoría</th><th>Acciones</th>
+      </tr></thead><tbody>
+        ${items.map(item => {
+          const titulo = item.titulo || item.termino || item.nombre || '(sin título)';
+          const sub = item.tipo || item.categoria || item.norma || '';
+          return `<tr>
+            <td><strong>${titulo}</strong></td>
+            <td>${sub ? `<span class="badge bg-secondary">${sub}</span>` : '<span class="text-muted">—</span>'}</td>
+            <td>
+              <div class="d-flex gap-1">
+                <button class="btn btn-sm btn-outline-warning" onclick='editarItemContenido(${JSON.stringify(item.id)})' title="Editar"><i class="fas fa-pen"></i></button>
+                <button class="btn btn-sm btn-outline-danger" onclick='eliminarItemContenido(${JSON.stringify(item.id)})' title="Eliminar"><i class="fas fa-trash"></i></button>
+              </div>
+            </td>
+          </tr>`;
+        }).join('')}
+      </tbody></table></div>`;
+    }
+
+    function renderFormDinamico(datos = {}) {
+      const cfg = CONFIG_SECCIONES[seccionActual];
+      const formEl = document.getElementById('formContenidoDinamico');
+      formEl.innerHTML = cfg.campos.map(campo => {
+        const val = datos[campo.id] || '';
+        const colClass = `col-md-${campo.col}`;
+        if (campo.tipo === 'textarea') {
+          return `<div class="${colClass}">
+            <label class="form-label fw-bold">${campo.label}</label>
+            <textarea id="campo_${campo.id}" class="form-control" rows="${campo.rows || 3}">${val}</textarea>
+          </div>`;
+        } else if (campo.tipo === 'select') {
+          return `<div class="${colClass}">
+            <label class="form-label fw-bold">${campo.label}</label>
+            <select id="campo_${campo.id}" class="form-select">
+              ${campo.opciones.map(o => `<option value="${o}" ${val === o ? 'selected' : ''}>${o}</option>`).join('')}
+            </select>
+          </div>`;
+        } else {
+          return `<div class="${colClass}">
+            <label class="form-label fw-bold">${campo.label}</label>
+            <input type="${campo.tipo}" id="campo_${campo.id}" class="form-control" value="${val}" placeholder="${campo.placeholder || ''}">
+          </div>`;
+        }
+      }).join('');
+    }
+
+    function abrirModalContenido() {
+      document.getElementById('itemId').value = '';
+      document.getElementById('modalContenidoTitulo').innerHTML = '<i class="fas fa-plus me-2"></i>Nuevo Ítem';
+      renderFormDinamico();
+      new bootstrap.Modal(document.getElementById('modalContenido')).show();
+    }
+
+    function editarItemContenido(id) {
+      const cfg = CONFIG_SECCIONES[seccionActual];
+      const items = JSON.parse(localStorage.getItem(cfg.llave) || '[]');
+      const item = items.find(x => x.id === id);
+      if (!item) return;
+      document.getElementById('itemId').value = id;
+      document.getElementById('modalContenidoTitulo').innerHTML = '<i class="fas fa-pen me-2"></i>Editar Ítem';
+      renderFormDinamico(item);
+      new bootstrap.Modal(document.getElementById('modalContenido')).show();
+    }
+
+    function guardarItemContenido() {
+      const cfg = CONFIG_SECCIONES[seccionActual];
+      const datos = { id: document.getElementById('itemId').value || generarId() };
+      cfg.campos.forEach(campo => {
+        const el = document.getElementById(`campo_${campo.id}`);
+        datos[campo.id] = el ? el.value.trim() : '';
+      });
+
+      // Validar primer campo obligatorio
+      const primerCampo = cfg.campos[0];
+      if (!datos[primerCampo.id]) {
+        mostrarToast(`El campo "${primerCampo.label.replace(' *','')}" es obligatorio.`, 'error');
+        return;
+      }
+
+      const items = JSON.parse(localStorage.getItem(cfg.llave) || '[]');
+      const idx = items.findIndex(x => x.id === datos.id);
+      if (idx >= 0) items[idx] = datos; else items.push(datos);
+      localStorage.setItem(cfg.llave, JSON.stringify(items));
+
+      bootstrap.Modal.getInstance(document.getElementById('modalContenido')).hide();
+      renderListaContenido();
+      mostrarToast('Ítem guardado correctamente.', 'success');
+    }
+
+    function eliminarItemContenido(id) {
+      if (!confirm('¿Eliminar este ítem?')) return;
+      const cfg = CONFIG_SECCIONES[seccionActual];
+      let items = JSON.parse(localStorage.getItem(cfg.llave) || '[]');
+      items = items.filter(x => x.id !== id);
+      localStorage.setItem(cfg.llave, JSON.stringify(items));
+      renderListaContenido();
+      mostrarToast('Ítem eliminado.', 'info');
+    }
+  </script>
+</body>
+</html>
